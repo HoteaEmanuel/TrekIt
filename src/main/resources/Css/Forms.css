@@ -1,0 +1,22 @@
+.add-hike-form{
+    -fx-border-width: 1px;
+    -fx-border-color: gray;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+    -fx-spacing: 20;
+    -fx-padding: 10;
+    -fx-border-radius: 10;
+}
+.button{
+    -fx-cursor:hand;
+}
+.input-container{
+    -fx-padding: 0 10 0 10;
+}
+.label-text{
+    -fx-font-size: 15;
+}
+.error{
+    -fx-text-fill: red;
+    -fx-alignment: left;
+}

@@ -1,0 +1,71 @@
+package org.hotea.proiectjava.trekit.Services;
+
+import org.hotea.proiectjava.trekit.Exceptii.LoginException;
+import org.hotea.proiectjava.trekit.Exceptii.SignUpException;
+import org.hotea.proiectjava.trekit.Models.Session;
+import org.hotea.proiectjava.trekit.Models.User;
+import org.hotea.proiectjava.trekit.Repository.AuthRepository;
+import org.hotea.proiectjava.trekit.Repository.UserRepository;
+import org.hotea.proiectjava.trekit.Utils.Validate;
+import org.mindrot.jbcrypt.BCrypt;
+
+public class AuthService {
+    private static AuthService instance;
+    private final AuthRepository authRepository;
+
+    public AuthService(AuthRepository authRepository) {
+        this.authRepository = authRepository;
+    }
+
+    public static AuthService getInstance() {
+        if (instance == null) instance = new AuthService(new AuthRepository());
+        return instance;
+    }
+
+    public void signUp(String email, String firstName, String lastName, String password) throws SignUpException {
+        User userWithSameEmail = UserRepository.getUserByEmail(email);
+        if (userWithSameEmail != null)
+            throw new SignUpException("User found with this email - Log in instead");
+        // Verific daca inputurile sunt valide
+        if(!Validate.isEmailValid(email))
+        {
+            throw new SignUpException("Invalid email");
+        }
+        if(!Validate.isPasswordValid(password))
+        {
+            throw new SignUpException("The password should be atleast 3 characters");
+        }
+        if (!Validate.isEmailValid(email) || !Validate.isPasswordValid(password) || firstName.trim().length() < 3 || lastName.trim().length() < 2) {
+            System.out.println("INVALID");
+            throw new SignUpException("Invalid credentials - please check again");
+        }
+
+        // Dam hash la parola inainte de a o salva in baza de date
+        String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
+        System.out.println("IACI"+email+firstName+lastName+hashedPassword);
+        User newUser = new User(email, firstName, lastName, hashedPassword);
+        authRepository.createUser(newUser);
+
+        Session.getInstance().setCurrentUser(newUser);
+
+
+    }
+
+
+    public void logIn(String email, String password) throws LoginException {
+        User user = UserRepository.getUserByEmail(email);
+        if (user == null) throw new LoginException("No user found with this email");
+        if (!BCrypt.checkpw(password, user.getPassword()))
+            throw new LoginException("The passwords dont match");
+
+        Session.getInstance().setCurrentUser(user);
+
+    }
+
+    public void logOut() {
+        User curentUser = Session.getInstance().getCurrentUser();
+        if (curentUser == null)
+            throw new IllegalArgumentException("No logged user");
+        Session.getInstance().setCurrentUser(null);
+    }
+}

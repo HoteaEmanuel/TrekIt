@@ -1,0 +1,46 @@
+package org.hotea.proiectjava.trekit.Controllers;
+
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.layout.StackPane;
+
+import java.awt.*;
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class ContentAreaController {
+    @FXML
+    private StackPane contentArea;
+    private static ContentAreaController instance;
+
+    public static ContentAreaController getInstance() {
+        return instance;
+    }
+
+    public Parent loadPage(String fxml) throws IOException {
+        return FXMLLoader.load(getClass().getResource(fxml));
+    }
+    public void changeContent(String fxml) throws IOException
+    {
+        Parent page=loadPage(fxml);
+        contentArea.getChildren().setAll(page);
+
+    }
+
+    @FXML
+    public void initialize() throws IOException {
+
+        Parent page = loadPage("/Fxml/Home.fxml");
+        instance=this;
+        System.out.println("AICI" + page);
+        contentArea.getChildren().setAll(page);
+    }
+
+
+//    @Override
+//    public void initialize(URL url, ResourceBundle resourceBundle) {
+//    }
+}

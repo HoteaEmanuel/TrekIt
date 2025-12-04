@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import org.kordamp.ikonli.javafx.*?>
+
+<AnchorPane fx:id="sideBar" maxHeight="Infinity" prefWidth="200.0" stylesheets="@../Css/SideBar.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.SideBarController">
+        <VBox alignment="TOP_CENTER" fillWidth="true" prefHeight="1000" prefWidth="300.0" styleClass="side-container" BorderPane.alignment="CENTER">
+            <children>
+                <ImageView fitHeight="56.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../Images/TrekIt-better.png" />
+                    </image>
+                </ImageView>
+                <Button mnemonicParsing="false" onAction="#toHome" prefHeight="39.0" prefWidth="118.0" text="Home     ">
+                    <graphic>
+                        <FontIcon caretBias="false" iconLiteral="fas-home" iconSize="10" wrappingWidth="19.0">
+                            <font>
+                                <Font size="3.0" />
+                            </font>
+                        </FontIcon>
+                    </graphic>
+
+                </Button>
+                <Button mnemonicParsing="false" prefHeight="39.0" prefWidth="115.0" text="My Hikes">
+                    <graphic>
+                        <!--            <Icon content="DASHBOARD" prefHeight="44.0" prefWidth="15.0" />-->
+
+                        <FontIcon caretBias="false" iconLiteral="fas-hiking" iconSize="15" text="" wrappingWidth="19.0">
+                            <font>
+                                <Font size="3.0" />
+                            </font>
+                        </FontIcon>
+                    </graphic>
+                </Button><Button mnemonicParsing="false" onAction="#toAddHikePage" prefHeight="41.0" prefWidth="117.0" text="Add hike">
+                <graphic>
+                    <!--            <Icon content="DASHBOARD" prefHeight="44.0" prefWidth="15.0" />-->
+
+                    <FontIcon caretBias="false" iconLiteral="fas-plus" iconSize="15" wrappingWidth="19.0">
+                        <font>
+                            <Font size="3.0" />
+                        </font>
+                    </FontIcon>
+                </graphic>
+            </Button>
+                <Button fx:id="logOut" layoutX="50.0" layoutY="77.0" mnemonicParsing="false" onAction="#handleLogOut" prefHeight="41.0" prefWidth="117.0" text="Log out">
+                    <graphic>
+                        <!--            <Icon content="DASHBOARD" prefHeight="44.0" prefWidth="15.0" />-->
+
+                        <FontIcon caretBias="false" iconLiteral="fas-sign-out-alt" iconSize="15" wrappingWidth="19.0">
+                            <font>
+                                <Font size="3.0" />
+                            </font>
+                        </FontIcon>
+                    </graphic>
+                </Button>
+            </children>
+        </VBox>
+
+</AnchorPane>
