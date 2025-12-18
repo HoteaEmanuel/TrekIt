@@ -20,9 +20,10 @@ Aplicația are următoarele obiective:
 
 Clasele principale si relațiile dintre ele:
 
-<img width="3220" height="1423" alt="Diagrame" src="https://github.com/user-attachments/assets/582d7893-2eb7-46f7-824a-28223d2a2e97" />
+<img width="3240" height="1463" alt="UPGRADE_DIAGRAMA" src="https://github.com/user-attachments/assets/b04c6283-8c6d-45fc-93a3-b47d019d857b" />
 
 
+* Clasa User
 * Clasa Region:Reprezintă o regiune geografică ce conține mai multe trasee
 * Clasa Trail
 * Clasa Hike
@@ -33,7 +34,8 @@ Clasele principale si relațiile dintre ele:
 * Clasa Statistics: folosită pentru a extrage date statistice
 
 Relatii:
-* Region → Trail	one-to-many, agregare, o regiune are mai multe trasee
+* User → Hike one-to-many, agregare, un user poate avea mai multe drumeții
+* Region → Trail	one-to-many, asociere, o regiune are mai multe trasee
 * Trail → Hike	one-to-many, agregare, un traseu are mai multe drumeții
 * Trail → Category	many-to-one, asociere, mai multe trasee pot aparține aceleiași categorii
 * Trail → Difficulty many-to-one, asociere, mai multe trasee pot avea aceeasi dificultate
