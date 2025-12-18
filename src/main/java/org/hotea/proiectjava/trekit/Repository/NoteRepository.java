@@ -1,0 +1,73 @@
+package org.hotea.proiectjava.trekit.Repository;
+
+import org.hotea.proiectjava.trekit.Database.Database;
+import org.hotea.proiectjava.trekit.Models.Note;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Repository pentru notițe
+ */
+public class NoteRepository {
+    /**
+     * Insereaza un nou note in DB
+     * @param note
+     */
+    public void insertNote(Note note){
+        Connection connection= Database.connectToDatabase();
+        String sql="INSERT  INTO notes (title,description,hike_id) VALUES (?,?,?)";
+        try{
+            PreparedStatement preparedStatement=connection.prepareStatement(sql);
+            preparedStatement.setString(1,note.getTitle());
+            preparedStatement.setString(2,note.getDescription());
+            preparedStatement.setInt(3,note.getHikeId());
+
+            preparedStatement.executeUpdate();
+            preparedStatement.close();
+            connection.close();
+        }
+        catch (SQLException sqlException)
+        {
+            sqlException.printStackTrace();
+        }
+    }
+
+    /**
+     * Ia lista notițelor unei drumetii
+     * @param hike_id
+     * @return lista de notițe a unei drumetii
+     */
+    public List<Note> getHikeNotes(int hike_id){
+        Connection connection= Database.connectToDatabase();
+        String sql="SELECT * FROM notes WHERE hike_id= ? ";
+        try {
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setInt(1, hike_id);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            List<Note> notes = new ArrayList<>();
+            while (resultSet.next()) {
+                String title = resultSet.getString(1);
+                String description = resultSet.getString(2);
+                int hikeId = resultSet.getInt(3);
+                LocalDateTime createdAt= resultSet.getObject(5,LocalDateTime.class);
+                notes.add(new Note(title, description, hikeId,createdAt));
+            }
+            resultSet.close();
+            preparedStatement.close();
+            connection.close();
+            return notes;
+        }
+        catch (SQLException sqlException)
+        {
+            sqlException.printStackTrace();
+        }
+        return null;
+    }
+}

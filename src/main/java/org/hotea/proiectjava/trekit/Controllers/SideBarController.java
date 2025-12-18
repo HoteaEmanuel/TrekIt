@@ -6,41 +6,79 @@ import org.hotea.proiectjava.trekit.Views.ViewFactory;
 
 import java.io.IOException;
 
+/**
+ * Controller pentru sideBar, responsabil cu navigarea in aplicatie
+ */
 public class SideBarController {
 
     @FXML
     private AnchorPane sideBar;
-    public void toHome(){
-        try{
-            ContentAreaController.getInstance().changeContent("/Fxml/Home.fxml");
-        }
-        catch(IOException ioException)
-        {
-            ioException.printStackTrace();
-        }
-    }
-    public void toAddHikePage() {
+
+    /**
+     * Metoda care redirectioneaza la pagina de home
+     */
+    public void toHome() {
         try {
-            System.out.println("HERE");
-            ContentAreaController.getInstance().changeContent("/Fxml/AddHikeForm.fxml");
-        } catch (IOException io) {
-            io.printStackTrace();
-        }
-    }
-    public void toUserHikesPage(){
-        try{
-            ContentAreaController.getInstance().changeContent("/Fxml/UserHikes.fxml");
-        }
-        catch(IOException ioException)
-        {
+            ContentAreaController.getInstance().changeContent("/Fxml/Home.fxml");
+        } catch (IOException ioException) {
             ioException.printStackTrace();
         }
     }
 
+    /**
+     * Metoda care redirectioneaza la pagina de add Hike
+     */
+    public void toAddHikePage() {
+        try {
+            System.out.println("HERE");
+            ContentAreaController.getInstance().changeContent("/Fxml/HikeForm.fxml");
+        } catch (IOException io) {
+            io.printStackTrace();
+        }
+    }
+
+    /**
+     * Metoda care redirectioneaza la pagina cu drumetiile unui utilizator
+     */
+    public void toUserHikesPage() {
+        try {
+            ContentAreaController.getInstance().changeContent("/Fxml/UserHikes.fxml");
+        } catch (IOException ioException) {
+            ioException.printStackTrace();
+        }
+    }
+
+    /**
+     * Metoda care redirectioneaza la pagina cu trasee
+     */
+    public void toTrailsPage() {
+        try {
+            ContentAreaController.getInstance().changeContent("/Fxml/Trails.fxml");
+
+        } catch (IOException ioException) {
+            ioException.printStackTrace();
+        }
+    }
+    /**
+     * Metoda care redirectioneaza la pagina de start, de logare
+     */
     public void handleLogOut() {
         ViewFactory.getInstance().changeScene("/Fxml/Login.fxml", "TrekIt");
     }
-    public void initialize(){
+
+    /**
+     * Metoda care redirectioneaza la pagina unde sunt statisticile
+     */
+    public void toStatistics() {
+        try {
+            ContentAreaController.getInstance().changeContent("/Fxml/Statistics.fxml");
+        } catch (IOException ioException) {
+            ioException.printStackTrace();
+        }
+
+    }
+
+    public void initialize() {
 
     }
 }

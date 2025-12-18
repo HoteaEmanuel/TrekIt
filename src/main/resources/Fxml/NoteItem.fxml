@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="300.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.NoteItemController">
+   <children>
+      <Label layoutX="37.0" layoutY="105.0" prefHeight="18.0" prefWidth="382.0" text="Description">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="createdAt" layoutX="37.0" layoutY="73.0" text="" />
+      <Label fx:id="noteTitle" layoutX="37.0" layoutY="38.0" prefHeight="18.0" prefWidth="278.0" text="">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+       <Text fx:id="noteDescription" layoutX="37.0" layoutY="154.0" wrappingWidth="327.9999877810478">
+
+       </Text>
+   </children>
+</AnchorPane>

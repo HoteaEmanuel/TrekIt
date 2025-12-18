@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import org.kordamp.ikonli.javafx.*?>
+
+<AnchorPane prefHeight="650.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.TrailsController">
+   <children>
+      <Label layoutX="27.0" layoutY="14.0" prefHeight="18.0" prefWidth="267.0" text="Trails">
+         <font>
+            <Font name="Times New Roman Italic" size="30.0" />
+         </font>
+      </Label>
+      <ListView fx:id="trailsList" layoutX="2.0" layoutY="60.0" prefHeight="620" prefWidth="800.0" />
+       <TextField fx:id="searchTerm" layoutX="450.0" layoutY="21.0" onAction="#searchTrail" prefHeight="26.0" prefWidth="300.0" />
+       <FontIcon iconLiteral="fas-search" iconSize="10" layoutX="456.0" layoutY="38.0" text="" wrappingWidth="14.0" />
+      <Label fx:id="noResults" layoutX="39.0" layoutY="60.0" prefHeight="18.0" prefWidth="711.0" style="-fx-alignment: center;" text="No results found" />
+   </children>
+</AnchorPane>

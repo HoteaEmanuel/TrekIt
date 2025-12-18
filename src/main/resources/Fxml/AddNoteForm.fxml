@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="700.0" prefWidth="700.0" stylesheets="@../Css/Elements.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.AddNoteFormController">
+   <children>
+      <VBox layoutX="6.0" layoutY="29.0" prefHeight="700.0" prefWidth="750.0" style="-fx-padding: 10; -fx-spacing: 10;">
+         <children>
+            <Label prefHeight="55.0" prefWidth="753.0" style="-fx-alignment: center; -fx-padding: 10;" text="Create note">
+               <font>
+                  <Font name="Times New Roman" size="30.0" />
+               </font>
+            </Label>
+            <Label prefHeight="18.0" prefWidth="319.0" text="Title">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Label>
+            <TextField fx:id="titleField">
+               <font>
+                  <Font size="18.0" />
+               </font></TextField>
+            <Label prefHeight="18.0" prefWidth="515.0" text="Description">
+               <font>
+                  <Font name="System Italic" size="15.0" />
+               </font>
+            </Label>
+            <TextArea fx:id="descriptionArea" prefHeight="374.0" prefWidth="730.0" wrapText="true">
+               <font>
+                  <Font name="Times New Roman" size="15.0" />
+               </font></TextArea>
+            <HBox alignment="CENTER_LEFT" prefHeight="52.0" prefWidth="730.0" style="-fx-spacing: 20;">
+               <children>
+                  <Button fx:id="btnCreateNote" mnemonicParsing="false" onAction="#createNote" prefHeight="37.0" prefWidth="128.0" styleClass="button growBtn" text="Create" />
+                  <Button fx:id="btnBack" mnemonicParsing="false" prefHeight="36.0" prefWidth="83.0" text="Back" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

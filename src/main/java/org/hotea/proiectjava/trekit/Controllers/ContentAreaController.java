@@ -2,15 +2,15 @@ package org.hotea.proiectjava.trekit.Controllers;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
 
 import java.awt.*;
 import java.io.IOException;
-import java.net.URL;
-import java.util.ResourceBundle;
 
+/**
+ * Controller care se ocupă cu modificarea scenei
+ */
 public class ContentAreaController {
     @FXML
     private StackPane contentArea;
@@ -23,18 +23,19 @@ public class ContentAreaController {
     public Parent loadPage(String fxml) throws IOException {
         return FXMLLoader.load(getClass().getResource(fxml));
     }
-    public void changeContent(String fxml) throws IOException
-    {
-        Parent page=loadPage(fxml);
-        contentArea.getChildren().setAll(page);
 
+    public void changeContent(String fxml) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(fxml));
+
+        Parent page = fxmlLoader.load();
+        contentArea.getChildren().setAll(page);
     }
 
     @FXML
     public void initialize() throws IOException {
 
         Parent page = loadPage("/Fxml/Home.fxml");
-        instance=this;
+        instance = this;
         System.out.println("AICI" + page);
         contentArea.getChildren().setAll(page);
     }

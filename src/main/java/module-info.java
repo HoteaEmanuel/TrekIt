@@ -6,7 +6,9 @@ module org.hotea.proiectjava.trekit {
     requires java.sql;
     requires jbcrypt;
     requires org.postgresql.jdbc;
-//    requires org.hotea.proiectjava.trekit;
+    requires javafx.swing;
+    requires org.kordamp.ikonli.fontawesome5;
+    requires org.kordamp.ikonli.javafx;
 
 
     opens org.hotea.proiectjava.trekit to javafx.fxml;

@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="401.0" prefWidth="602.0" stylesheets="@../Css/Login.css" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="org.hotea.proiectjava.trekit.Controllers.SignUpController">
+<BorderPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="401.0" prefWidth="602.0" stylesheets="@../Css/Login.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.SignUpController">
     <left>
         <VBox fx:id="sideBar" maxWidth="500" minWidth="200" prefHeight="662.0" prefWidth="805.0" style="-fx-pref-width: 200;" styleClass="side-container" BorderPane.alignment="CENTER">
             <children>
@@ -15,7 +15,7 @@
                             <children>
                                 <ImageView fitHeight="90.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" styleClass="logo-image">
                                     <image>
-                                        <Image url="@../Images/TrekIt-better.png" />
+                                        <Image url="@../Images/Project_resources/TrekIt-better.png" />
                                     </image>
                                 </ImageView>
                                 <Text strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 1.2em; -fx-font-weight: bold;" text="Your hiking jurnal">
@@ -27,7 +27,7 @@
                         </VBox>
                         <ImageView fitHeight="56.0" fitWidth="44.0" pickOnBounds="true" preserveRatio="true" style="-fx-scale-x: 0.15em; -fx-scale-y: 0.15em;">
                             <image>
-                                <Image url="@../Images/mountain.png" />
+                                <Image url="@../Images/Project_resources/mountain.png" />
                             </image>
                         </ImageView>
                     </children>
@@ -41,14 +41,14 @@
                 <children>
                <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                   <children>
-                          <Label styleClass="login-text" text="Create a new account" textAlignment="CENTER">
+                          <Label styleClass="login-text" text="Register" textAlignment="CENTER">
                               <font>
                                   <Font name="System Bold" size="40.0" />
                               </font>
                           </Label>
                   </children>
                </HBox>
-               <Label  fx:id="error" text=""  styleClass="error"/>
+               <Label fx:id="error" styleClass="error" text="" />
                <Label text="Email">
                   <font>
                      <Font name="Trebuchet MS" size="18.0" />
@@ -76,7 +76,7 @@
                      <PasswordField fx:id="passwordInput" styleClass="input-field" />
                         </children>
                     </VBox>
-                    <Button fx:id="signUpBtn" onAction="#handleSignUp" mnemonicParsing="false" styleClass="login-button" text="Sign Up" textAlignment="CENTER">
+                    <Button fx:id="signUpBtn" mnemonicParsing="false" onAction="#handleSignUp" styleClass="login-button" text="Sign Up" textAlignment="CENTER">
                         <font>
                             <Font name="Times New Roman" size="20.0" />
                         </font>

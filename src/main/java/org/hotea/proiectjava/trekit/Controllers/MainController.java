@@ -3,12 +3,8 @@ package org.hotea.proiectjava.trekit.Controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
-import org.hotea.proiectjava.trekit.Models.Session;
-import org.hotea.proiectjava.trekit.Models.User;
-import org.hotea.proiectjava.trekit.Views.ViewFactory;
 
 public class MainController {
     @FXML

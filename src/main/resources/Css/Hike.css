@@ -1,0 +1,29 @@
+.hikeContainer{
+    -fx-border-radius: 20;
+    -fx-background-color: #ededed;
+    -fx-padding: 20;
+    -fx-background-radius: 20;
+    -fx-border-width: 1;
+    -fx-border-color: gray;
+}
+
+.hikeListContainer{
+    -fx-border-width:0;
+    -fx-border-insets: 0;
+    -fx-background-color: transparent;
+}
+
+
+.hikeListContainer .scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.hikeListContainer .list-cell {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.hikeImage{
+    -fx-border-radius: 20;
+}

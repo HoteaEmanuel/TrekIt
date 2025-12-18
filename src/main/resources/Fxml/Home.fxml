@@ -4,13 +4,13 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane fx:id="mainContainer" prefHeight="600.0" prefWidth="800.0" style="-fx-padding: 20;" stylesheets="@../Css/Dashboard.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.HomeController">
+<BorderPane fx:id="mainContainer" prefHeight="600.0" prefWidth="1000.0" style="-fx-padding: 20;" stylesheets="@../Css/Dashboard.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.HomeController">
    <center>
-    <VBox fx:id="content" minHeight="300" minWidth="300" style="-fx-padding: 10" BorderPane.alignment="CENTER">
+    <VBox fx:id="content" minHeight="300" minWidth="820" prefHeight="571.0" prefWidth="980.0" style="-fx-padding: 10; -fx-spacing: 20;" BorderPane.alignment="CENTER">
         <children>
             <HBox alignment="CENTER_LEFT" fillHeight="true">
                 <children>
-                    <Label fx:id="welcomeLabel" prefHeight="34.0" prefWidth="135.0" text="Welcome, ">
+                    <Label fx:id="welcomeLabel" prefHeight="44.0" prefWidth="133.0" style="-fx-padding: 5;" text="Welcome,">
                         <font>
                             <Font name="Times New Roman" size="30.0" />
                         </font>
@@ -22,13 +22,12 @@
                     </Label>
                 </children>
             </HBox>
-            <Label prefHeight="20.0" prefWidth="289.0" text="Your recent hikes">
+            <Label prefHeight="20.0" prefWidth="289.0" style="-fx-padding: 5;" text="Your recent hikes">
                 <font>
                     <Font name="Times New Roman" size="18.0" />
                 </font>
             </Label>
-            <BorderPane prefHeight="200.0" prefWidth="200.0" />
-            <ListView prefHeight="200.0" prefWidth="200.0" />
+            <ListView fx:id="recentHikes" prefHeight="500" prefWidth="700" />
         </children>
     </VBox>
    </center>

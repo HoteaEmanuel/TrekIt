@@ -9,8 +9,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import org.hotea.proiectjava.trekit.App;
 import org.hotea.proiectjava.trekit.Exceptii.SignUpException;
-import org.hotea.proiectjava.trekit.Models.Session;
 import org.hotea.proiectjava.trekit.Services.AuthService;
 import org.hotea.proiectjava.trekit.Views.ViewFactory;
 
@@ -36,8 +36,9 @@ public class SignUpController {
     @FXML
     private Button signUpBtn;
 
-
+    private AuthService authService;
     public void initialize() {
+        authService= App.getContext().getAuthService();
         sideBar.prefWidthProperty().bind(root.widthProperty().multiply(0.33));
         mainContent.prefWidthProperty().bind(root.widthProperty().multiply(0.66));
         verticalAuthContainer.prefWidthProperty().bind(root.widthProperty().multiply(0.4));
@@ -51,14 +52,14 @@ public class SignUpController {
 
     public void handleSignUp() {
         signUpBtn.setText("Creating the account...");
-        if(emailInput.getText().trim()=="" || firsNameInput.getText().trim()=="" || lastNameInput.getText().trim()=="" || passwordInput.getText().trim()=="")
+        if(emailInput.getText().trim().equals("") || firsNameInput.getText().trim().equals("") || lastNameInput.getText().trim().equals("") || passwordInput.getText().trim().equals(""))
         {
             error.setText("Empty fields - please enter your information");
             signUpBtn.setText("Sign up");
             return;
         }
         try{
-            AuthService.getInstance().signUp(emailInput.getText(), firsNameInput.getText(), lastNameInput.getText(), passwordInput.getText());
+            authService.signUp(emailInput.getText(), firsNameInput.getText(), lastNameInput.getText(), passwordInput.getText());
         }
         catch (SignUpException signUpException)
         {
@@ -66,7 +67,7 @@ public class SignUpController {
             error.setText(signUpException.getMessage());
             signUpBtn.setText("Sign Up");
         }
-        if (Session.getInstance().getCurrentUser() != null) {
+        if (App.getContext().getCurrentUser() != null) {
             ViewFactory.getInstance().changeScene("/Fxml/Home.fxml", "TrekIt");
         }
     }

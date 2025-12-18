@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="279.0" prefWidth="671.0" styleClass="hikeContainer" stylesheets="@../Css/Hike.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.HikeItemController">
+   <children>
+      <HBox layoutX="6.0" layoutY="13.0" prefHeight="240.0" prefWidth="390.0" style="-fx-padding: 10;">
+         <children>
+            <VBox prefHeight="222.0" prefWidth="370.0" style="-fx-spacing: 10;">
+               <children>
+                  <Label fx:id="hikeTitle" maxWidth="314.0" prefHeight="15.0" prefWidth="314.0" text="TITLE" wrapText="true">
+                     <font>
+                        <Font name="Times New Roman Bold" size="20.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="hikeLocation" prefHeight="18.0" prefWidth="242.0" text="Location">
+                     <font>
+                        <Font size="16.0" />
+                     </font></Label>
+                  <Label fx:id="hikeDate" layoutX="10.0" layoutY="52.0" prefHeight="18.0" prefWidth="242.0" text="Date" />
+                  <Label fx:id="hikeDistance" layoutX="10.0" layoutY="95.0" prefHeight="18.0" prefWidth="242.0" text="Distance">
+                     <font>
+                        <Font size="15.0" />
+                     </font></Label>
+                  <Label fx:id="hikeDuration" prefHeight="18.0" prefWidth="298.0" text="Duration:">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER_LEFT" prefHeight="9.0" prefWidth="370.0">
+                     <children>
+                        <Label text="Difficulty: ">
+                           <font>
+                              <Font size="15.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="difficultyLevel" text="UNKNOWN">
+                           <font>
+                              <Font name="System Bold" size="15.0" />
+                           </font></Label>
+                     </children>
+                  </HBox>
+                  <Label fx:id="completedLevel" prefHeight="18.0" prefWidth="152.0" text="Completed Trail:">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Label>
+                  <ProgressBar fx:id="trailProgress" prefHeight="93.0" prefWidth="149.0" progress="0.0" style="-fx-accent: green;" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <Button fx:id="editHike" layoutX="639.0" layoutY="257.0" mnemonicParsing="false" onAction="#toEditHike" prefHeight="34.0" prefWidth="83.0" text="Edit" />
+      <VBox alignment="TOP_RIGHT" layoutX="411.0" layoutY="13.0" prefHeight="170.0" prefWidth="308.0" style="-fx-alignment: RIGHT;">
+         <children>
+            <ImageView fx:id="hikeImage" fitHeight="170" fitWidth="312.0" pickOnBounds="true" preserveRatio="true" styleClass="hikeImage" />
+         </children>
+      </VBox>
+      <HBox alignment="CENTER_LEFT" layoutY="239.0" prefHeight="71.0" prefWidth="323.0" style="-fx-padding: 20; -fx-spacing: 10;">
+         <children>
+            <Button fx:id="btnAddNote" mnemonicParsing="false" onAction="#toAddNote" prefHeight="34.0" prefWidth="94.0" text="Add note" />
+            <Button fx:id="btnViewNotes" mnemonicParsing="false" onAction="#toViewNotes" prefHeight="31.0" prefWidth="88.0" text="View notes" />
+         </children></HBox>
+      <Button fx:id="btnDeleteHike" layoutX="530.0" layoutY="257.0" mnemonicParsing="false" onAction="#deleteHike" prefHeight="34.0" prefWidth="74.0" text="Delete" />
+   </children>
+</AnchorPane>
