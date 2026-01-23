@@ -1,12 +1,17 @@
 package org.hotea.proiectjava.trekit.Repository;
 
+import javafx.scene.image.Image;
+import org.hotea.proiectjava.trekit.DTO.Trail_ImageDTO;
 import org.hotea.proiectjava.trekit.Database.Database;
 import org.hotea.proiectjava.trekit.Models.Difficulty;
 import org.hotea.proiectjava.trekit.Models.Region;
 import org.hotea.proiectjava.trekit.Models.Trail;
 
 import javax.xml.transform.Result;
+import java.io.File;
+import java.io.InputStream;
 import java.lang.annotation.Target;
+import java.nio.file.Files;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -27,13 +32,14 @@ public class TrailRepository {
             List<Trail> allTrails = new ArrayList<>();
             while (resultSet.next()) {
                 Trail trail = constructTrail(resultSet);
-                resultSet.next();
+//                resultSet.next();
                 allTrails.add(trail);
 
             }
             resultSet.close();
             preparedStatement.close();
             connection.close();
+            System.out.println("ALL TRAILS FOUND : " + allTrails.size());
             return allTrails;
 
         } catch (SQLException sqlException) {
@@ -67,19 +73,19 @@ public class TrailRepository {
 
     /**
      * Inserarea trail
+     *
      * @param trail
      */
     public void insertTrail(Trail trail) {
         Connection connection = Database.connectToDatabase();
         try {
-            String sql = "INSERT INTO trails (trail_id,name,length,region_id,difficulty_id,average_duration) VALUES (?,?,?,?,?,?)";
+            String sql = "INSERT INTO trails (name,length,region_id,difficulty_id,average_duration) VALUES (?,?,?,?,?)";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
-            preparedStatement.setInt(1,trail.getId());
-            preparedStatement.setString(2,trail.getName());
-            preparedStatement.setDouble(3,trail.getLength());
-            preparedStatement.setInt(4,trail.getRegion().getRegionId());
-            preparedStatement.setInt(5,trail.getDiffculty().getId());
-            preparedStatement.setInt(6,trail.getDuration());
+            preparedStatement.setString(1, trail.getName());
+            preparedStatement.setDouble(2, trail.getLength());
+            preparedStatement.setInt(3, trail.getRegion().getRegionId());
+            preparedStatement.setInt(4, trail.getDiffculty().getId());
+            preparedStatement.setInt(5, trail.getDuration());
             preparedStatement.executeUpdate();
             preparedStatement.close();
             connection.close();
@@ -90,6 +96,7 @@ public class TrailRepository {
 
     /**
      * Metoda pentru creearea unui trail din datele din query
+     *
      * @param resultSet
      * @return trail
      */
@@ -107,6 +114,38 @@ public class TrailRepository {
             System.out.println("TRAIL DIN NOUA METODA: ");
             System.out.println(trail);
             return trail;
+        } catch (SQLException sqlException) {
+            sqlException.printStackTrace();
+        }
+        return null;
+    }
+
+    public List<Trail_ImageDTO> getTrailImages() {
+        Connection connection = Database.connectToDatabase();
+        try {
+            String sql = "SELECT * FROM trail_images";
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            ResultSet rs = preparedStatement.executeQuery();
+
+            List<Trail_ImageDTO> trailImageDTOS=new ArrayList<>();
+
+            while (rs.next()) {
+                String path = rs.getString("image_url");
+                int id=rs.getInt("trail_id");
+//                InputStream is = getClass().getResourceAsStream(path);
+//                if (is == null) {
+//                    System.out.println("NU GASESC: " + path);
+//                    continue;
+//                }
+
+                trailImageDTOS.add(new Trail_ImageDTO(id,path));
+            }
+            preparedStatement.close();
+            connection.close();
+//            System.out.println("TRAIL IMAGES: " + imagePaths);
+            System.out.println(trailImageDTOS);
+            return trailImageDTOS;
+
         } catch (SQLException sqlException) {
             sqlException.printStackTrace();
         }

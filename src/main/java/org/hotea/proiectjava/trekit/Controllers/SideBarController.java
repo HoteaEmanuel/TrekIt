@@ -31,6 +31,9 @@ public class SideBarController {
     public void toAddHikePage() {
         try {
             System.out.println("HERE");
+            HikeFormController.setTrail(null);
+            HikeFormController.setEditHike(null);
+            HikeFormController.setHikeImages(null);
             ContentAreaController.getInstance().changeContent("/Fxml/HikeForm.fxml");
         } catch (IOException io) {
             io.printStackTrace();
@@ -59,6 +62,7 @@ public class SideBarController {
             ioException.printStackTrace();
         }
     }
+
     /**
      * Metoda care redirectioneaza la pagina de start, de logare
      */

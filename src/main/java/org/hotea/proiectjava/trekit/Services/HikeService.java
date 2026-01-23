@@ -1,11 +1,13 @@
 package org.hotea.proiectjava.trekit.Services;
 
+import javafx.scene.image.Image;
 import org.hotea.proiectjava.trekit.App;
 import org.hotea.proiectjava.trekit.Models.Difficulty;
 import org.hotea.proiectjava.trekit.Models.Hike;
 import org.hotea.proiectjava.trekit.Models.ImageDB;
 import org.hotea.proiectjava.trekit.Repository.DifficultyRepository;
 import org.hotea.proiectjava.trekit.Repository.HikeRepository;
+import org.hotea.proiectjava.trekit.Repository.ImageRepository;
 
 import java.util.List;
 
@@ -20,18 +22,15 @@ public class  HikeService {
 
 
     public List<Hike> getUserHikes() {
-        List<Hike> hikeList = hikeRepository.getHikes();
-        return hikeList;
+        return hikeRepository.getHikes();
     }
 
     public List<Hike> getHikesWithoutImages(){
-        List<Hike> hikeList= hikeRepository.getHikesWithoutImages();
-        return hikeList;
+        return hikeRepository.getHikesWithoutImages();
     }
 
     public List<Hike> getRecentHikes() {
-        List<Hike> recentHikesList = hikeRepository.getRecentHikes();
-        return recentHikesList;
+        return hikeRepository.getRecentHikes();
     }
 
     /**
@@ -77,7 +76,15 @@ public class  HikeService {
         System.out.println("INSERTING IMAGES AFTER HIKE WAS CREATED");
         for (ImageDB imageDB : imageDBS)
             System.out.println(imageDB);
-        hikeRepository.insertImages(imageDBS);
+//        imag.insertImages(imageDBS);
+    }
+    public List<ImageDB> imagePaths(int hikeId)
+    {
+       return ImageRepository.getHikeImagePaths(hikeId);
+    }
+    public void deleteImages(List<ImageDB> images)
+    {
+        ImageRepository.deleteHikeImages(images);
     }
 
 }

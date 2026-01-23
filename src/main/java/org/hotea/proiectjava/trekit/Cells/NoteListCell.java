@@ -3,15 +3,17 @@ package org.hotea.proiectjava.trekit.Cells;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.AnchorPane;
+import org.hotea.proiectjava.trekit.Controllers.ContentAreaController;
 import org.hotea.proiectjava.trekit.Controllers.HikeItemController;
 import org.hotea.proiectjava.trekit.Controllers.NoteItemController;
 import org.hotea.proiectjava.trekit.Models.Hike;
 import org.hotea.proiectjava.trekit.Models.Note;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 
 /**
- * Reprezintă o celulă care afișează informații despre o notiță dintr o listă folosită pentru UI
+ * Reprezintă o celulă care afișează informații despre o notiță dintr o listă de notite a unei drumetii
  */
 public class NoteListCell extends ListCell<Note> {
     private NoteItemController noteItemController;
@@ -39,5 +41,16 @@ public class NoteListCell extends ListCell<Note> {
             setGraphic(content);
         }
 
+    }
+    public void toNoteDetails()
+    {
+        try{
+            ContentAreaController.getInstance().changeContent("/Fxml/NoteDetails.fxml");
+            System.out.println("LOCATION CHAGNED");
+        }
+        catch (IOException fileNotFoundException)
+        {
+
+        }
     }
 }

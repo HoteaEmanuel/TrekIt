@@ -1,0 +1,64 @@
+/* style.css - VERSIUNEA CORECTATĂ */
+
+/* ListView - fundal general */
+.list-view {
+    -fx-background-color: white;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+}
+
+/* Celulă normală */
+.list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: black;
+    -fx-padding: 10px 15px;
+    -fx-font-size: 14px;
+}
+
+/* Celulă la hover */
+.list-view .list-cell:hover {
+    -fx-background-color: #f0f0f0;
+    -fx-text-fill: black !important;
+}
+
+/* Celulă selectată - FORȚEAZĂ text negru */
+.list-view .list-cell:selected {
+    -fx-background-color: #e8e8e8 !important;
+    -fx-text-fill: black !important;
+}
+
+/* Celulă selectată cu focus - FORȚEAZĂ text negru */
+.list-view:focused .list-cell:selected {
+    -fx-background-color: #d5d5d5 !important;
+    -fx-text-fill: black !important;
+}
+
+/* Target specific pentru .text în celulă (aici e problema!) */
+.list-view .list-cell:selected .text {
+    -fx-fill: black !important;
+}
+
+.list-view:focused .list-cell:selected .text {
+    -fx-fill: black !important;
+}
+
+/* Elimină efectul de focus albastru */
+.list-view:focused .list-cell:selected {
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+}
+
+/* Scroll bar styling */
+.list-view .scroll-bar:vertical {
+    -fx-background-color: #f5f5f5;
+}
+
+.list-view .scroll-bar .thumb {
+    -fx-background-color: #cccccc;
+    -fx-background-radius: 5px;
+}
+
+.list-view .scroll-bar .thumb:hover {
+    -fx-background-color: #999999;
+}

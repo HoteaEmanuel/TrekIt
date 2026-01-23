@@ -29,6 +29,10 @@ public class Region {
     public String getRegion(){
         return name;
     }
+    public boolean equals(Region region)
+    {
+        return this.name.equals(region.name);
+    }
     @Override
     public String toString(){
         return "REGIUNEA : " + name;

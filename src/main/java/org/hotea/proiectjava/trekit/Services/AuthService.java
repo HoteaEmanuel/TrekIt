@@ -64,6 +64,7 @@ public class AuthService {
      */
     public void logIn(String email, String password) throws LoginException {
         User user = UserRepository.getUserByEmail(email);
+        System.out.println("USER LOGIN : "  + user);
         if (user == null) throw new LoginException("No user found with this email");
         if (!BCrypt.checkpw(password, user.getPassword()))
             throw new LoginException("The passwords dont match");

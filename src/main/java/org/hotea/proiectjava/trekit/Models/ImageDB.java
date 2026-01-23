@@ -8,10 +8,12 @@ package org.hotea.proiectjava.trekit.Models;
 public class ImageDB {
     private String path;
     private int hike_id;
+    private int imageId;
 
-    public ImageDB(String path, int hike_id) {
+    public ImageDB(int imageId, int hikeId, String path) {
+        this.imageId = imageId;
         this.path = path;
-        this.hike_id=hike_id;
+        this.hike_id = hike_id;
     }
 
     public String getPath() {
@@ -20,6 +22,10 @@ public class ImageDB {
 
     public int getHikeId() {
         return hike_id;
+    }
+
+    public int getImageId() {
+        return imageId;
     }
 
     @Override

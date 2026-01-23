@@ -137,7 +137,9 @@ public class Hike {
         this.duration=duration;
         this.startDate=startDate;
         this.endDate=endDate;
-        this.difficulty.setDiffcultyLevel(difficulty);
+        this.difficulty = new Difficulty(difficulty);
+//        this.difficulty.setDiffcultyLevel(difficulty);
+        this.trailId=trailId;
     }
     public Hike(int hikeId,String title,String location,double distance,int duration,LocalDate startDate,LocalDate endDate,String difficulty,int trailId)
     {

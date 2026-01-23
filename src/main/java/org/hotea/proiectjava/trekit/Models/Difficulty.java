@@ -36,6 +36,10 @@ public class Difficulty {
     public void setDiffcultyLevel(String diffcultyLevel){
         this.name=diffcultyLevel;
     }
+    public boolean equals(Difficulty difficulty)
+    {
+        return this.name.equals(difficulty.name);
+    }
     @Override
     public String toString(){
         return "DIFICULTATE: " + name;

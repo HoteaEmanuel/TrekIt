@@ -1,7 +1,7 @@
 package org.hotea.proiectjava.trekit.Utils;
 
 /**
- * Clasa utilitara pentru transformarea duratei din secunde intr o durata formata usor de citit
+ * Clasa utilitara pentru transformarea duratei din secunde intr o durata formatata usor de citit
  */
 public class TimeFormat {
     public static String fromSecondsToDuration(int duration)

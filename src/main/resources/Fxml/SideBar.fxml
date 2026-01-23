@@ -28,7 +28,7 @@
             <graphic>
                <ImageView fitHeight="17.0" fitWidth="31.0" pickOnBounds="true" preserveRatio="true">
                   <image>
-                     <Image url="@../Images/Project_resources/icons8-trail-50.png" />
+                     <Image url="@../Trails/icons8-trail-50.png" />
                   </image>
                </ImageView>
             </graphic></Button>

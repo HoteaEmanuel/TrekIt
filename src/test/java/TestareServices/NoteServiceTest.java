@@ -18,22 +18,23 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class NoteServiceTest {
     @DisplayName("Test creare notita")
     @Test
-    public void TestCreareNotita(){
+      void TestCreareNotita(){
         Context context = new Context();
         App.setContext(context);
         User user=new User(8);
         App.getContext().setCurrentUser(user);
         NoteRepository noteRepository=new NoteRepository();
         NoteService noteService=new NoteService(noteRepository);
-        Note note=new Note("Inceputul Drumetiei","Am inceput drumetie de la cabana de jos",26, LocalDateTime.now());
+        Note note=new Note("Inceputul Drumetiei","Am inceput drumetie de la cabana de jos",55, LocalDateTime.now());
 
         noteService.createNote(note);
         List<Note> notes= noteService.getNotes(26);
-        assertEquals(4,testNoteInHike(note,notes));
+        assertTrue(testNoteInHike(note,notes));
 
     }
     public boolean testNoteInHike(Note note,List<Note> notes)

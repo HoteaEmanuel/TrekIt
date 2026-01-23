@@ -74,15 +74,17 @@ public class HikeFormController {
     private ObservableList imagini;
     private static Trail trailRef;
     private HikeService hikeService;
-    private static Hike editHike;
+    private static Hike editHike=null;
+    private static List<ImageDB> hikeImages;
+    public List<ImageDB> deleteImages;
 
     /**
      * Inițializează datele din UI, specific fiecărui caz: adăugare de hike, editare, hike din trail
      */
     public void initialize() {
         this.hikeService = App.getContext().getHikeService();
-
-
+        deleteImages=new ArrayList<>();
+        imagesPane.getChildren().clear();
         days.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 365, 0));
         hours.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 23, 0));
         minutes.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 59, 0));
@@ -94,7 +96,9 @@ public class HikeFormController {
         imagesError.setManaged(false);
         durationError.setManaged(false);
         difficultyError.setManaged(false);
-
+        titleInput.setText("");
+        trailDistance.setText("");
+        locationInput.setText("");
         imagini = FXCollections.observableArrayList();
         trailDistance.setManaged(false);
         if (trailRef != null) {
@@ -121,26 +125,44 @@ public class HikeFormController {
             endDateInput.setValue(editHike.getEndDate());
             System.out.println(editHike.getDuration());
             days.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 365, editHike.getDuration() / 3600 / 24));
-            hours.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 23, editHike.getDuration() % (3600*24) / 3600));
+            hours.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 23, editHike.getDuration() % (3600 * 24) / 3600));
             minutes.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 59, editHike.getDuration() % 3600 / 60));
             btnAction.setText("Edit");
         } else {
             headingText.setText("Add a new hike");
             btnAction.setText("Add");
         }
+        System.out.println("HIKE IMAGES MAI : " + hikeImages);
+        if(hikeImages!=null)
+        {
+            imagesPane.getChildren().clear();
+            System.out.println("imagini: " + hikeImages.size());
+            for(ImageDB image:hikeImages)
+            {
+                ImageView imageView = new ImageView(image.getPath());
+                imageView.setFitHeight(80);
+                imageView.setFitWidth(80);
+                imageView.setOnMouseClicked(e->{
+                    imagesPane.getChildren().remove(imageView);
+                    deleteImages.add(image);
+                });
+                imagesPane.getChildren().add(imageView);
+            }
+        }
     }
 
     /**
      * Acțiunea realizată la submiterea formului
      * Creare sau editare, se comportă dinamic
+     *
      * @throws EmptyFieldException
      * @throws Exception
      */
     public void actionHike() throws EmptyFieldException, Exception {
         try {
             resetErrors();
-
             if (titleInput.getText().trim().length() == 0) {
+                System.out.println("EROARE TITLU");
                 throw new EmptyFieldException("The title is required");
             }
             if (locationInput.getText().trim().length() == 0) throw new EmptyFieldException("The location is required");
@@ -174,13 +196,17 @@ public class HikeFormController {
                 System.out.println("AICI LA CREAREA HIKE ULUI");
                 Hike newHike = null;
                 if (trailRef != null) {
+                    System.out.println("DEBUG");
                     newHike = new Hike(titleInput.getText(), locationInput.getText(), Double.valueOf(distanceInput.getText()), durationSeconds, startDateInput.getValue(), endDateInput.getValue(), diffChoiceBox.getSelectionModel().getSelectedItem().toString(), trailRef.getId());
                 } else {
+                    System.out.println("DEB");
                     newHike = new Hike(titleInput.getText(), locationInput.getText(), Double.valueOf(distanceInput.getText()), durationSeconds, startDateInput.getValue(), endDateInput.getValue(), diffChoiceBox.getSelectionModel().getSelectedItem().toString(), 0);
                 }
+                System.out.println("NEW HIKE :  " + newHike);
                 int newHikeId = 0;
-                if (editHike == null) {
+                if (editHike == null) {System.out.println("DEBUG");
                     newHikeId = hikeService.createHike(newHike);
+
                 } else {
                     System.out.println("EDITED HIKE ID : " + editHike.getHikeId());
                     newHike.setHikeId(editHike.getHikeId());
@@ -188,20 +214,20 @@ public class HikeFormController {
                     newHikeId = editHike.getHikeId();
                 }
                 System.out.println("NEW HIKE ID: " + newHikeId);
-
+                System.out.println("AICICICICICI?");
                 List<ImageDB> imageDBS = new ArrayList<>();
                 List<Image> uploadingImages = new ArrayList<>();
                 for (Node node : imagesPane.getChildren()) {
                     ImageView imageView = (ImageView) node;
                     uploadingImages.add(imageView.getImage());
-                    imageDBS.add(new ImageDB(imageView.getImage().getUrl(), newHikeId));
+//                    imageDBS.add(new ImageDB(imageView.getImage().getUrl(), newHikeId));
                 }
 
                 if (imageDBS.size() != 0)
                     hikeService.insertImages(imageDBS);
-                if (uploadingImages.size() != 0)
-                    ImageService.getInstance().saveImages(uploadingImages);
-
+                if(deleteImages.size()!=0)
+                    hikeService.deleteImages(deleteImages);
+                System.out.println("INSERT IMAGES");
                 ContentAreaController.getInstance().changeContent("/Fxml/Home.fxml");
             } catch (IOException ioException) {
 
@@ -211,6 +237,7 @@ public class HikeFormController {
             }
         } catch (Exception e) {
             if (e.getMessage().equals("The title is required")) {
+                titleError.setVisible(true);
                 titleError.setManaged(true);
                 titleError.setText(e.getMessage());
             }
@@ -281,7 +308,10 @@ public class HikeFormController {
     public static void setTrail(Trail trail) {
         HikeFormController.trailRef = trail;
     }
-
+    public static void setHikeImages(List<ImageDB> images)
+    {
+        hikeImages=images;
+    }
     public static void setEditHike(Hike hike) {
         editHike = hike;
     }

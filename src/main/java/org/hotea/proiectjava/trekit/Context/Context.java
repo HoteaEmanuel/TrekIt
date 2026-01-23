@@ -1,5 +1,7 @@
 package org.hotea.proiectjava.trekit.Context;
 
+import javafx.scene.web.WebView;
+import org.hotea.proiectjava.trekit.Controllers.UserHikesController;
 import org.hotea.proiectjava.trekit.Models.Hike;
 import org.hotea.proiectjava.trekit.Models.Note;
 import org.hotea.proiectjava.trekit.Models.Trail;
@@ -8,10 +10,7 @@ import org.hotea.proiectjava.trekit.Repository.AuthRepository;
 import org.hotea.proiectjava.trekit.Repository.HikeRepository;
 import org.hotea.proiectjava.trekit.Repository.NoteRepository;
 import org.hotea.proiectjava.trekit.Repository.TrailRepository;
-import org.hotea.proiectjava.trekit.Services.AuthService;
-import org.hotea.proiectjava.trekit.Services.HikeService;
-import org.hotea.proiectjava.trekit.Services.NoteService;
-import org.hotea.proiectjava.trekit.Services.TrailService;
+import org.hotea.proiectjava.trekit.Services.*;
 
 import java.util.List;
 
@@ -24,11 +23,14 @@ public class Context {
     private final TrailService trailService;
     private final HikeService hikeService;
     private final NoteService noteService;
+    private final GeocodingService geocodingService;
     private User currentUser;
     private List<Hike> allHikes;
     private List<Trail> trails;
 
     private List<Hike> recentHikes;
+
+    private UserHikesController userHikesController;
 
     private final TrailRepository trailRepository;
     private final HikeRepository hikeRepository;
@@ -36,7 +38,7 @@ public class Context {
     private final AuthRepository authRepository;
 
     /**
-     * Creează contextul aplicație cu datele necesare
+     * Creează contextul aplicației cu datele necesare
      */
     public Context() {
 
@@ -50,10 +52,13 @@ public class Context {
         hikeService = new HikeService(hikeRepository);
         noteService = new NoteService(noteRepository);
         authService = new AuthService(authRepository);
+        geocodingService=new GeocodingService(new WebView());
         if (currentUser != null)
             allHikes = hikeService.getUserHikes();
 
         trails = trailService.getAllTrails();
+
+        userHikesController=new UserHikesController();
 
 
     }
@@ -78,10 +83,16 @@ public class Context {
         return authService;
     }
 
+    public GeocodingService getGeocodingService(){
+        return geocodingService;
+    }
+
     public void setCurrentUser(User user) {
         this.currentUser = user;
-        this.allHikes = hikeService.getUserHikes();
-        this.recentHikes = hikeService.getRecentHikes();
+        if(user!=null) {
+            this.allHikes = hikeService.getUserHikes();
+            this.recentHikes = hikeService.getRecentHikes();
+        }
     }
 
     public List<Hike> getAllHikes() {
@@ -94,6 +105,9 @@ public class Context {
 
     public List<Trail> getTrails() {
         return trails;
+    }
+    public UserHikesController userHikesController(){
+        return userHikesController;
     }
 
     /**
@@ -108,6 +122,10 @@ public class Context {
      */
     public void refreshRecentHikes(){
         this.recentHikes=hikeService.getRecentHikes();
+    }
+
+    public void refreshTrails(){
+        this.trails=trailService.getAllTrails();
     }
 
 

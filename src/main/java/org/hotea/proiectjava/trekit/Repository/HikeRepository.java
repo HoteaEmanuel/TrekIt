@@ -159,12 +159,13 @@ public class HikeRepository {
             Connection connection = Database.connectToDatabase();
             String sql = "INSERT INTO images (path,hike_id) VALUES (?, ?) ";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            System.out.println("IMAGES TO BE INSERTED : " + imageDBS.size());
             for (ImageDB imageDB : imageDBS) {
                 preparedStatement.setString(1, imageDB.getPath());
                 preparedStatement.setInt(2, imageDB.getHikeId());
                 preparedStatement.addBatch();
             }
-            preparedStatement.executeUpdate();
+            preparedStatement.executeBatch();
             preparedStatement.close();
             connection.close();
         } catch (SQLException sqlException) {
@@ -310,4 +311,6 @@ public class HikeRepository {
         }
         return null;
     }
+
+
 }

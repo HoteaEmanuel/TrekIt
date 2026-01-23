@@ -11,7 +11,7 @@ import org.hotea.proiectjava.trekit.Services.AuthService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class AuthServiceTest {
     @DisplayName("Test Create user")
@@ -21,14 +21,16 @@ public class AuthServiceTest {
         AuthRepository authRepository=new AuthRepository();
         AuthService authService=new AuthService(authRepository);
         App.setContext(context);
+        User user=UserRepository.getUserByEmail("Testing@gmail.com");
         try {
 
             authService.signUp("Testing@gmail.com", "Test", "User", "1234");
-            User user= UserRepository.getUserByEmail("Testing@gmail.com");
+             user= UserRepository.getUserByEmail("Testing@gmail.com");
             assertEquals(true,user!=null);
         }
         catch (SignUpException signUpException)
         {
+            assertTrue(user==null);
             signUpException.printStackTrace();
         }
     }
@@ -39,14 +41,17 @@ public class AuthServiceTest {
         AuthRepository authRepository=new AuthRepository();
         AuthService authService=new AuthService(authRepository);
         App.setContext(context);
+        App.getContext().setCurrentUser(null);
+        User user=null;
         try {
 
             authService.logIn("Testing@gmail.com", "1234");
-            User user = App.getContext().getCurrentUser();
+            user=App.getContext().getCurrentUser();
             assertEquals("Testing@gmail.com",user.getEmail());
         }
         catch (LoginException loginException)
         {
+            assertTrue(user!=null);
             loginException.printStackTrace();
         }
     }

@@ -1,6 +1,8 @@
 package TestareServices;
 
+import org.checkerframework.checker.units.qual.C;
 import org.hotea.proiectjava.trekit.App;
+import org.hotea.proiectjava.trekit.Context.Context;
 import org.hotea.proiectjava.trekit.Models.Difficulty;
 import org.hotea.proiectjava.trekit.Models.Note;
 import org.hotea.proiectjava.trekit.Models.Region;
@@ -12,10 +14,13 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TrailServiceTest {
     @Test
-    public void TestTrailServiceCreate(){
+     void TestTrailServiceCreate(){
+        Context context= new Context();
+        App.setContext(context);
         TrailRepository trailRepository=new TrailRepository();
         TrailService trailService=new TrailService(trailRepository);
         Region region=new Region(1,"Făgăraș");
@@ -24,7 +29,7 @@ public class TrailServiceTest {
 
         Trail trail=new Trail("Dolomites",30,36000,region,difficulty);
         trailService.createTrail(trail);
-        assertEquals(true,checkTrailExists(trail));
+        assertTrue(checkTrailExists(trail));
     }
     public boolean checkTrailExists(Trail testTrail){
         for(Trail trail: App.getContext().getTrails())

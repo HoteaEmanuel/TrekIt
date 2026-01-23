@@ -42,4 +42,7 @@ public class HomeController {
         recentHikes.setCellFactory(cell -> new HikeListCell());
 
     }
+
+
+
 }

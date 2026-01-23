@@ -6,12 +6,15 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import org.hotea.proiectjava.trekit.App;
 import org.hotea.proiectjava.trekit.Models.Hike;
+import org.hotea.proiectjava.trekit.Models.ImageDB;
 import org.hotea.proiectjava.trekit.Models.Trail;
 import org.hotea.proiectjava.trekit.Services.HikeService;
 import org.hotea.proiectjava.trekit.Services.TrailService;
 import org.hotea.proiectjava.trekit.Utils.TimeFormat;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -55,6 +58,7 @@ public class HikeItemController {
 
     /**
      * Initializeaza elementul de hike cu valorile necesare
+     *
      * @param title
      * @param location
      * @param startDate
@@ -84,26 +88,31 @@ public class HikeItemController {
         Optional<ButtonType> result = alertDelete.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             hikeService.deleteHike(hike.getHikeId());
+            App.getContext().refreshHikes();
+            App.getContext().refreshHikes();
+            App.getContext().userHikesController().refreshHikes();
             System.out.println("HIKE DELETED");
         }
     }
 
     /**
      * Actualizeaza datele, modificând UI ul
+     *
      * @param hike
      */
     public void setHikeInfo(Hike hike) {
         completedLevel.setVisible(false);
         trailProgress.setManaged(false);
         trailProgress.setVisible(false);
+        System.out.println("HIKEE : " + hike);
         System.out.println("HIKE DIFF: " + hike.getDifficulty());
         hikeTitle.setText(hike.getTitle());
         hikeLocation.setText(hike.getLocation());
         hikeDate.setText(hike.getStartDate() + " - " + hike.getEndDate());
         hikeDistance.setText("Distance: " + hike.getDistance() + " Km");
         System.out.println("HIKE IN LINE 86: " + hike.getMainImagePath());
-        if(hike.getMainImagePath()!="")
-        hikeImage.setImage(new Image(hike.getMainImagePath()));
+        if (hike.getMainImagePath() != "")
+            hikeImage.setImage(new Image(hike.getMainImagePath()));
         difficultyLevel.setText(hike.getDifficulty());
         String difficulty = difficultyLevel.getText();
 
@@ -141,6 +150,7 @@ public class HikeItemController {
     public void toViewNotes() {
         try {
             HikeNotesController.setHikeID(hike.getHikeId());
+
             ContentAreaController.getInstance().changeContent("/Fxml/HikeNotes.fxml");
 
         } catch (IOException ioException) {
@@ -151,11 +161,19 @@ public class HikeItemController {
     public void toEditHike() {
         try {
             HikeFormController.setEditHike(hike);
+            System.out.println("HIKE TO EDIT: " + hike);
             HikeFormController.setTrail(App.getContext().getTrailService().getTrailById(hike.getTrailId()));
+            getHikeImages();
             ContentAreaController.getInstance().changeContent("/Fxml/HikeForm.fxml");
         } catch (IOException ioException) {
             ioException.printStackTrace();
         }
+    }
+
+    public void getHikeImages(){
+        List<ImageDB> imagePaths= hikeService.imagePaths(hike.getHikeId());
+         HikeFormController.setHikeImages(imagePaths);
+
     }
 
 }

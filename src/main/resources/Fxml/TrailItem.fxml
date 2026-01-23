@@ -3,6 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 <?import org.kordamp.ikonli.javafx.*?>
 
@@ -10,30 +11,32 @@
     <children>
         <HBox layoutX="6.0" layoutY="13.0" maxWidth="500" prefHeight="248.0" style="-fx-padding: 10;">
             <children>
-                <VBox prefHeight="227.0" prefWidth="290.0" style="-fx-spacing: 10;">
+                <VBox prefHeight="227.0" prefWidth="610.0" style="-fx-spacing: 10;">
                     <children>
-                  <HBox prefHeight="27.0" prefWidth="446.0">
-                     <children>
-                              <Label fx:id="trailTitle" maxWidth="314.0" prefHeight="15.0" prefWidth="314.0" text="TITLE" wrapText="true">
-                                  <font>
-                                      <Font name="Times New Roman Bold" size="20.0" />
-                                  </font>
-                              </Label>
-                     </children>
-                  </HBox>
+                        <HBox prefHeight="27.0" prefWidth="446.0">
+                            <children>
+                                <Label fx:id="trailTitle" maxWidth="491.0" prefHeight="23.0" prefWidth="491.0" text="TITLE" wrapText="true">
+                                    <font>
+                                        <Font name="Times New Roman Bold" size="18.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
                         <Label fx:id="trailRegion" prefHeight="18.0" prefWidth="242.0" text="Region">
                             <font>
                                 <Font name="Times New Roman" size="16.0" />
-                            </font></Label>
+                            </font>
+                        </Label>
                         <Label fx:id="trailLength" layoutX="10.0" layoutY="95.0" prefHeight="18.0" prefWidth="242.0" text="Distance">
                             <font>
                                 <Font name="Times New Roman" size="15.0" />
-                            </font></Label>
-                  <Label fx:id="duration" prefHeight="18.0" prefWidth="196.0" text="Duration">
-                     <font>
-                        <Font name="Times New Roman" size="15.0" />
-                     </font>
-                  </Label>
+                            </font>
+                        </Label>
+                        <Label fx:id="duration" prefHeight="18.0" prefWidth="196.0" text="Duration">
+                            <font>
+                                <Font name="Times New Roman" size="15.0" />
+                            </font>
+                        </Label>
                         <HBox alignment="CENTER_LEFT" prefHeight="19.0" prefWidth="446.0">
                             <children>
                                 <Label text="Difficulty: ">
@@ -44,33 +47,45 @@
                                 <Label fx:id="difficultyLevel" prefHeight="22.0" prefWidth="208.0" text="UNKNOWN">
                                     <font>
                                         <Font name="System Bold" size="15.0" />
-                                    </font></Label>
+                                    </font>
+                                </Label>
                             </children>
                         </HBox>
-                  <Button fx:id="btnCreateHikeFromTrail" mnemonicParsing="false" onAction="#toCreateHike" prefHeight="40.0" prefWidth="168.0" text="Create hike" />
+                        <Button fx:id="btnCreateHikeFromTrail" mnemonicParsing="false" onAction="#toCreateHike" prefHeight="40.0" prefWidth="168.0" text="Create hike" />
                     </children>
                 </VBox>
             </children>
         </HBox>
-<!--        <Button layoutX="639.0" layoutY="222.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="83.0" text="Edit" />-->
-        <VBox alignment="TOP_RIGHT" layoutX="635.0" layoutY="29.0" prefHeight="154.0" prefWidth="84.0" style="-fx-alignment: RIGHT;">
-         <children>
-            <Label fx:id="hasHike" alignment="BASELINE_RIGHT" prefHeight="26.0" prefWidth="126.0" text="">
-               <font>
-                  <Font name="System Bold" size="15.0" />
-               </font>
-               <graphic>
-                   <FontIcon fx:id="checked" iconLiteral="fas-check" iconSize="10" text="" wrappingWidth="14.0" />
-               </graphic>
-            </Label>
-         </children>
+        <!--        <Button layoutX="639.0" layoutY="222.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="83.0" text="Edit" />-->
+        <VBox alignment="TOP_RIGHT" layoutX="635.0" layoutY="29.0" prefHeight="23.0" prefWidth="84.0" style="-fx-alignment: RIGHT;">
+            <children>
+                <Label fx:id="hasHike" alignment="BASELINE_RIGHT" prefHeight="26.0" prefWidth="126.0" text="">
+                    <font>
+                        <Font name="System Bold" size="15.0" />
+                    </font>
+                    <graphic>
+                        <FontIcon fx:id="checked" iconLiteral="fas-check" iconSize="10" text="" wrappingWidth="14.0" />
+                    </graphic>
+                </Label>
+            </children>
         </VBox>
-          <ImageView fx:id="trailImage" fitHeight="148.0" fitWidth="290.0" layoutX="322.0" layoutY="32.0" pickOnBounds="true" preserveRatio="true" styleClass="hikeImage" />
-<!--        <HBox alignment="CENTER_LEFT" layoutY="200.0" prefHeight="79.0" prefWidth="302.0" style="-fx-padding: 20; -fx-spacing: 10;">-->
-<!--            <children>-->
-<!--                <Button fx:id="btnAddNote" mnemonicParsing="false" onAction="#toAddNote" prefHeight="34.0" prefWidth="94.0" text="Add note" />-->
-<!--                <Button fx:id="btnViewNotes" mnemonicParsing="false" onAction="#toViewNotes" prefHeight="31.0" prefWidth="88.0" text="View notes" />-->
-<!--            </children></HBox>-->
-<!--        <Button fx:id="btnDeleteHike" layoutX="530.0" layoutY="222.0" mnemonicParsing="false" onAction="#deleteHike" prefHeight="34.0" prefWidth="74.0" text="Delete" />-->
+
+        <ImageView fx:id="trailImage2" fitHeight="150" fitWidth="150" layoutX="433.0" layoutY="31.0" preserveRatio="false" styleClass="hikeImage">
+            <clip>
+                <Rectangle height="150" width="150" />
+            </clip>
+        </ImageView>
+
+        <ImageView fx:id="trailImage3" fitHeight="150.0" fitWidth="150" layoutX="560.0" layoutY="47.0" preserveRatio="false" rotate="5" styleClass="hikeImage">
+            <clip>
+                <Rectangle height="150" width="150" />
+            </clip>
+        </ImageView>
+        <ImageView fx:id="trailImage1" fitHeight="150" fitWidth="150" layoutX="372.0" layoutY="37.0" preserveRatio="false" rotate="-5" styleClass="hikeImage">
+            <clip>
+                <Rectangle height="150" width="150" />
+            </clip>
+        </ImageView>
+
     </children>
 </AnchorPane>

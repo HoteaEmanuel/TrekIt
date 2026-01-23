@@ -29,6 +29,7 @@ public class ContentAreaController {
 
         Parent page = fxmlLoader.load();
         contentArea.getChildren().setAll(page);
+        contentArea.getStylesheets().add(getClass().getResource("/Css/Styles.css").toExternalForm());
     }
 
     @FXML

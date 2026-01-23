@@ -13,6 +13,7 @@ public class Note {
     private String title;
     private String description;
     private int hikeId;
+    private int noteId;
     private LocalDateTime createdAt;
     /**
      * Creează o notiță cu toate datele necesare.
@@ -23,12 +24,38 @@ public class Note {
      * @param date data creării
 
      */
-    public Note(String title, String description, int hikeId, LocalDateTime date) {
+    public Note(String title, String description, int hikeId,int noteId, LocalDateTime date) {
         this.title = title;
         this.description = description;
         this.hikeId = hikeId;
+        this.noteId=noteId;
         this.createdAt = date;
     }
+    public Note(String title,String description,Integer noteId, LocalDateTime localDate)
+    {
+        this.title = title;
+        this.description = description;
+        this.noteId=noteId;
+        this.createdAt = localDate;
+    }
+
+    public Note(String title,String description,int  hikeId, LocalDateTime localDate)
+    {
+        this.title = title;
+        this.description = description;
+        this.hikeId=hikeId;
+        this.createdAt = localDate;
+    }
+
+    public Note(int  noteId,String title,String description, LocalDateTime localDate)
+    {
+        this.title = title;
+        this.description = description;
+        this.noteId=noteId;
+        this.createdAt = localDate;
+    }
+
+
 
     public String getTitle() {
         return title;
@@ -40,6 +67,9 @@ public class Note {
 
     public int getHikeId() {
         return hikeId;
+    }
+    public int getNoteId(){
+        return noteId;
     }
 
     public LocalDateTime getCreatedAt() {
@@ -54,5 +84,8 @@ public class Note {
     public boolean equals(Note note) {
         return note.title.equals(note.title) && note.description.equals(note.description) && note.hikeId == note.hikeId;
     }
-
+    @Override
+    public String toString(){
+        return "NOTE: "  + title + " DESC: " + description + " NOTE ID: " + noteId +  "HIKE ID: " + hikeId;
+    }
 }

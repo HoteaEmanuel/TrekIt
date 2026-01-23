@@ -11,15 +11,21 @@ import java.io.File;
 import java.util.UUID;
 
 import javafx.embed.swing.SwingFXUtils;
+import org.hotea.proiectjava.trekit.Models.ImageDB;
+import org.hotea.proiectjava.trekit.Repository.ImageRepository;
 
 public class ImageService {
     private static ImageService instance;
+    private ImageRepository imageRepository;
 
-    public static ImageService getInstance() {
-        if (instance == null) instance = new ImageService();
-        return instance;
+//    public static ImageService getInstance() {
+////        if (instance == null) instance = new ImageService();
+////        return instance;
+//    }
+    public ImageService(ImageRepository imageRepository)
+    {
+        this.imageRepository=imageRepository;
     }
-
     public void saveImage(Image image) {
 
     }

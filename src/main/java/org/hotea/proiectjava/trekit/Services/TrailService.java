@@ -1,5 +1,8 @@
 package org.hotea.proiectjava.trekit.Services;
 
+import javafx.scene.image.Image;
+import org.hotea.proiectjava.trekit.App;
+import org.hotea.proiectjava.trekit.DTO.Trail_ImageDTO;
 import org.hotea.proiectjava.trekit.Models.Trail;
 import org.hotea.proiectjava.trekit.Repository.TrailRepository;
 
@@ -24,5 +27,10 @@ public class TrailService {
     public void createTrail(Trail trail)
     {
         trailRepository.insertTrail(trail);
+        App.getContext().refreshTrails();
+    }
+    public  List<Trail_ImageDTO> getTrailImages()
+    {
+        return trailRepository.getTrailImages();
     }
 }

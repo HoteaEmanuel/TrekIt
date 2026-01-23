@@ -4,9 +4,10 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import org.hotea.proiectjava.trekit.App;
 import org.hotea.proiectjava.trekit.Cells.NoteListCell;
-import org.hotea.proiectjava.trekit.Models.Hike;
 import org.hotea.proiectjava.trekit.Models.Note;
 import org.hotea.proiectjava.trekit.Services.NoteService;
 
@@ -21,6 +22,10 @@ public class HikeNotesController {
     private ListView notesList;
     @FXML
     private Button btnBack;
+    @FXML
+    private Label noNotesMessage;
+    @FXML
+    private Label noNotesMessage1;
     private static int hike_id;
     private NoteService noteService;
 
@@ -32,13 +37,22 @@ public class HikeNotesController {
      * Initializeaza lista de notite
      */
     public void initialize() {
+        this.noteService = App.getContext().getNoteService();
         List<Note> notes = noteService.getNotes(hike_id);
-        ObservableList notesObs = FXCollections.observableArrayList(notes);
+        if(notes.size()!=0) {
+            ObservableList notesObs = FXCollections.observableArrayList(notes);
 
-        notesObs.setAll(notes);
+            notesObs.setAll(notes);
 
-        notesList.setItems(notesObs);
-        notesList.setCellFactory(param -> new NoteListCell());
+            notesList.setItems(notesObs);
+            notesList.setCellFactory(param -> new NoteListCell());
+            notesList.setOnMouseClicked(e -> handleNoteClick(notesList.getSelectionModel().getSelectedItem()));
+        }
+        else   {
+            noNotesMessage.setText("No notes for now!");
+            noNotesMessage1.setText("Express your thoughts :)");
+            notesList.setVisible(false);
+        }
 
 //        List<Note> noteLists= FXCollections.observableArrayList;
 
@@ -49,6 +63,15 @@ public class HikeNotesController {
                 ioException.printStackTrace();
             }
         });
+    }
+
+    public void handleNoteClick(Object selectedItem) {
+        try {
+            NoteDetailsController.setNote((Note) selectedItem);
+            ContentAreaController.getInstance().changeContent("/Fxml/NoteDetails.fxml");
+        } catch (IOException ioException) {
+            ioException.printStackTrace();
+        }
     }
 
 

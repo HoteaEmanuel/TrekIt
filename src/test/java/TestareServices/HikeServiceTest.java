@@ -22,14 +22,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class HikeServiceTest {
     @DisplayName("Testare creare hike")
     @Test
-    public void TestCreareHike() {
+     void TestCreareHike() {
         Context context = new Context();
         App.setContext(context);
         HikeRepository hikeRepository = new HikeRepository();
         HikeService hikeService = new HikeService(hikeRepository);
         User user = new User(8);
         App.getContext().setCurrentUser(user);
-        Hike hike = new Hike("Drumetie Mogosoaia", "Muntii Rodnei", 20, 20000, LocalDate.now(), LocalDate.now(), new Difficulty(2,"Medium"));
+        Hike hike = new Hike("Drumetie Ignis", "Muntii Ignis - Maramures", 20, 20000, LocalDate.now(), LocalDate.now(), new Difficulty(2,"Medium"));
 
         hikeService.createHike(hike);
         assertEquals(true, checkHikeExists(hike));
@@ -37,7 +37,7 @@ public class HikeServiceTest {
 
     @DisplayName("Testare stergere hike")
     @Test
-    public void TestDeleteHike() {
+     void TestDeleteHike() {
         Context context = new Context();
         App.setContext(context);
         HikeRepository hikeRepository = new HikeRepository();
@@ -50,27 +50,24 @@ public class HikeServiceTest {
     }
     @DisplayName("Testare Edit Hike")
     @Test
-    public void TestEditHike(){
+     void TestEditHike(){
         Context context = new Context();
         App.setContext(context);
         HikeRepository hikeRepository = new HikeRepository();
         HikeService hikeService = new HikeService(hikeRepository);
         User user=new User(8);
         App.getContext().setCurrentUser(user);
-        Hike hike=hikeRepository.getHikeById(54);
-//        hike.setTitle("Drumetie Mogosoaia - Edited");
+        Hike hike=hikeRepository.getHikeById(55);
         hike.setDifficulty(new Difficulty(1,"Easy"));
         hike.setDuration(10000);
         hikeService.editHike(hike);
-        Hike hikeEdited=hikeRepository.getHikeById(54);
+        Hike hikeEdited=hikeRepository.getHikeById(55);
         System.out.println("EDITED???");
         System.out.println(hikeEdited);
         assertTrue(hikeEdited.getDifficulty().equals("Easy") && hikeEdited.getDuration()==10000);
     }
     public boolean checkHikeExists(Hike hike) {
-        System.out.println("CHECK HIKES: ");
         for (Hike hikey : App.getContext().getAllHikes()) {
-            System.out.println(hikey);
             if (hikey.equals(hike)) return true;
         }
         return false;
@@ -78,7 +75,7 @@ public class HikeServiceTest {
 
     @DisplayName("Testare numar user hikes")
     @Test
-    public void TestListareUserHikesNumber() {
+     void TestListareUserHikesNumber() {
         Context context = new Context();
         App.setContext(context);
         HikeRepository hikeRepository = new HikeRepository();

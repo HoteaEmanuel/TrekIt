@@ -9,6 +9,9 @@ module org.hotea.proiectjava.trekit {
     requires javafx.swing;
     requires org.kordamp.ikonli.fontawesome5;
     requires org.kordamp.ikonli.javafx;
+    requires javafx.web;
+    requires jdk.jconsole;
+//    requires org.hotea.proiectjava.trekit;
 
 
     opens org.hotea.proiectjava.trekit to javafx.fxml;

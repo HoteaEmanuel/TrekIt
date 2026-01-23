@@ -15,22 +15,23 @@ public class NoteItemController {
     private Label noteTitle;
 
     @FXML
-    private Text noteDescription;
+    private Label noteDescription;
 
     @FXML
     private Label createdAt;
 
     /**
      * Actualizeaza informatiile despre o notiță
+     *
      * @param note
      */
-    public void setNoteInfo(Note note)
-    {
+    public void setNoteInfo(Note note) {
+        System.out.println("NOTE: " + note);
         noteTitle.setText(note.getTitle());
         noteDescription.setText(note.getDescription());
         DateTimeFormatter formatter =
                 DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
-        String createdAtTime=note.getCreatedAt().format(formatter);
+        String createdAtTime = note.getCreatedAt().format(formatter);
         createdAt.setText(createdAtTime);
     }
 }

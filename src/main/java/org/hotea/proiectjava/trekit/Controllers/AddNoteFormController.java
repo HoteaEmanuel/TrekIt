@@ -61,7 +61,7 @@ public class AddNoteFormController {
             throw new EmptyFieldException("No description provided");
         if(descriptionArea.getText().trim().length()>2000)
             throw new Exception("The description can be maximum 2000 characters long");
-
+        System.out.println("HIKE ID FOR INSERTING NOTE: " + hikeId);
         noteService.createNote(new Note(titleField.getText(),descriptionArea.getText(),hikeId, LocalDateTime.now()));
         ContentAreaController.getInstance().changeContent("/Fxml/UserHikes.fxml");
     }

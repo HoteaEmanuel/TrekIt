@@ -5,30 +5,84 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.StatisticsController">
-   <children>
-      <Label layoutX="34.0" layoutY="14.0" prefHeight="18.0" prefWidth="231.0" text="Statistics">
-         <font>
-            <Font name="Times New Roman Italic" size="24.0" />
-         </font>
-      </Label>
-      <BarChart fx:id="chartDistances" layoutX="46.0" layoutY="49.0" prefHeight="143.0" prefWidth="418.0">
-        <xAxis>
-          <CategoryAxis fx:id="Xaxis" prefHeight="11.0" prefWidth="370.0" side="BOTTOM" />
-        </xAxis>
-        <yAxis>
-          <NumberAxis fx:id="distanceAxis" side="LEFT" />
-        </yAxis>
-      </BarChart>
+<AnchorPane prefHeight="700.0" prefWidth="00.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.StatisticsController">
+    <children>
+        <Label layoutX="22.0" layoutY="8.0" prefHeight="18.0" prefWidth="231.0" style="-fx-padding: 5;" text="Statistics" AnchorPane.leftAnchor="10.0">
+            <font>
+                <Font name="Times New Roman Italic" size="24.0" />
+            </font>
+        </Label>
+        <ScrollPane fitToHeight="false" fitToWidth="true" layoutX="10.0" layoutY="59.0" prefHeight="614.0" prefWidth="790.0">
+            <content>
+                <VBox>
+                    <children>
+                        <VBox prefHeight="762.0" prefWidth="769.0" style="-fx-spacing: 5; -fx-padding: 10;">
+                            <children>
+                                <HBox prefHeight="22.0" prefWidth="755.0">
+                                    <children>
+                                        <Label prefHeight="20.0" prefWidth="78.0" text="Total Hikes:">
+                                            <font>
+                                                <Font size="14.0" />
+                                            </font>
+                                        </Label>
+                                        <Label fx:id="totalHikes" prefHeight="22.0" prefWidth="407.0" text="Label">
+                                            <font>
+                                                <Font name="System Bold" size="15.0" />
+                                            </font>
+                                        </Label>
+                                    </children>
+                                </HBox>
+                                <HBox prefHeight="21.0" prefWidth="755.0">
+                                    <children>
+                                        <Label prefHeight="20.0" prefWidth="137.0" text="Distance completed:">
+                                            <font>
+                                                <Font size="14.0" />
+                                            </font>
+                                        </Label>
+                                        <Label fx:id="distanceCompleted" prefHeight="20.0" prefWidth="398.0" text="Label">
+                                            <font>
+                                                <Font name="System Bold" size="14.0" />
+                                            </font>
+                                        </Label>
+                                    </children>
+                                </HBox>
+                                <Label prefHeight="18.0" prefWidth="185.0" text="Hiking Distance Overview">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                        <VBox prefHeight="237.0" prefWidth="755.0" style="-fx-padding: 20;">
+                           <children>
+                                      <BarChart fx:id="chartDistances" prefHeight="174.0" prefWidth="427.0">
+                                          <xAxis>
+                                              <CategoryAxis fx:id="Xaxis" prefHeight="11.0" prefWidth="370.0" side="BOTTOM" />
+                                          </xAxis>
+                                          <yAxis>
+                                              <NumberAxis fx:id="distanceAxis" side="LEFT" />
+                                          </yAxis>
+                                      </BarChart>
+                           </children>
+                        </VBox>
+                                <Label prefHeight="18.0" prefWidth="185.0" text="Hiking Difficulty Overview">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
 
-       <BarChart fx:id="chartDifficulty" layoutX="46.0" layoutY="208.0" prefHeight="174.0" prefWidth="418.0">
-           <xAxis>
-               <CategoryAxis fx:id="Xaxis1" prefHeight="11.0" prefWidth="370.0" side="BOTTOM" />
-           </xAxis>
-           <yAxis>
-               <NumberAxis fx:id="difficultyAxis" side="LEFT" />
-           </yAxis>
-       </BarChart>
+                                <BarChart fx:id="chartDifficulty" prefHeight="125.0" prefWidth="755.0">
+                                    <xAxis>
+                                        <CategoryAxis fx:id="Xaxis1" prefHeight="11.0" prefWidth="370.0" side="BOTTOM" />
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis fx:id="difficultyAxis" side="LEFT" />
+                                    </yAxis>
+                                </BarChart>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
 
-   </children>
+    </children>
 </AnchorPane>

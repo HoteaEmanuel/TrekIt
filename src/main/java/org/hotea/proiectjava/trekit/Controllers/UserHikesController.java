@@ -37,15 +37,16 @@ public class UserHikesController {
     private ObservableList<Hike> hikes;
     private boolean change = false;
     private HikeService hikeService;
+    private List<Hike> Hikes;
 
     /**
      * Initializare cu datele necesare, lista de drumetii etc
      * Defineste comportamentul pentru sortarea drumetiilor
      */
     public void initialize() {
-        this.hikeService= App.getContext().getHikeService();
+        this.hikeService = App.getContext().getHikeService();
         noResults.setVisible(false);
-        List<Hike> Hikes = App.getContext().getAllHikes();
+        Hikes = App.getContext().getAllHikes();
         hikes = FXCollections.observableArrayList();
         hikes.setAll(Hikes);
         order.setText("Order");
@@ -149,5 +150,11 @@ public class UserHikesController {
 
         if (orderIcon.getIconLiteral().equals("fas-arrow-up")) orderIcon.setIconLiteral("fas-arrow-down");
         else orderIcon.setIconLiteral("fas-arrow-up");
+    }
+
+    public void refreshHikes() {
+        Hikes = App.getContext().getAllHikes();
+        hikes.setAll(Hikes);
+        hikeListView.refresh();
     }
 }
