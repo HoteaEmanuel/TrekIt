@@ -1,12 +1,9 @@
 package org.hotea.proiectjava.trekit.Views;
 
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import org.hotea.proiectjava.trekit.Controllers.LoginController;
 
 import java.io.IOException;
 
@@ -28,6 +25,14 @@ public class ViewFactory {
     public void showLogin() {
         try {
             changeScene("/Fxml/Login.fxml","TrekIt");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void showTrails(){
+        try {
+            changeScene("/Fxml/Trails.fxml","TrekIt");
         } catch (Exception e) {
             e.printStackTrace();
         }

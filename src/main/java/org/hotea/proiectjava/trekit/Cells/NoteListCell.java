@@ -4,12 +4,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.AnchorPane;
 import org.hotea.proiectjava.trekit.Controllers.ContentAreaController;
-import org.hotea.proiectjava.trekit.Controllers.HikeItemController;
 import org.hotea.proiectjava.trekit.Controllers.NoteItemController;
-import org.hotea.proiectjava.trekit.Models.Hike;
 import org.hotea.proiectjava.trekit.Models.Note;
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
 
 /**

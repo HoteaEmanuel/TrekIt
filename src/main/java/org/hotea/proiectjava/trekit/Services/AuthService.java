@@ -37,7 +37,7 @@ public class AuthService {
             throw new SignUpException("Invalid email");
         }
         if (!Validate.isPasswordValid(password)) {
-            throw new SignUpException("The password should be atleast 3 characters");
+            throw new SignUpException("Password must be ≥8 characters and contain uppercase, lowercase, a number, and a special character (! * #).");
         }
         if (!Validate.isEmailValid(email) || !Validate.isPasswordValid(password) || firstName.trim().length() < 3 || lastName.trim().length() < 2) {
             System.out.println("INVALID");
@@ -71,8 +71,14 @@ public class AuthService {
         System.out.println("LOGIN USER: " + user);
 //        Session.getInstance().setCurrentUser(user);
             App.getContext().setCurrentUser(user);
+            if(email.equals("admin@test")) App.getContext().getCurrentUser().setIsAdmin();
+
 
     }
+
+    /**
+     * Delogarea utilizatorului
+     */
     public void logOut() {
         User curentUser = App.getContext().getCurrentUser();
         if (curentUser == null)

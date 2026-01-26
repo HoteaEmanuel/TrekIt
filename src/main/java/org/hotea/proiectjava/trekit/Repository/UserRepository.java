@@ -46,29 +46,4 @@ public class UserRepository {
         }
         return null;
     }
-    public int getUserId(String email)
-    {
-        try{
-            Connection connection = Database.connectToDatabase();
-            String sql = "SELECT id from users WHERE email = ?";
-            PreparedStatement statement = connection.prepareStatement(sql);
-            statement.setString(1, email);
-            ResultSet resultSet = statement.executeQuery();
-            System.out.println(resultSet);
-            if (resultSet.next()) {
-                System.out.println("QUERY REUSIT");
-                return resultSet.getInt(1);
-            }
-        }catch(SQLException sqlException)
-        {
-            sqlException.printStackTrace();
-        }
-        return 0;
-    }
-
-    public static void createUser(User user) {
-
-    }
-
-
 }

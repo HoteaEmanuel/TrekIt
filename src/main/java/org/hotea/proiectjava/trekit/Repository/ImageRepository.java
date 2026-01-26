@@ -15,7 +15,11 @@ import java.util.List;
  * Repository pentru imagini
  */
 public class ImageRepository {
-
+    /**
+     * Selecteaza calea primei imagini dintre cele existente pentru o drumetie
+     * @param hike_id
+     * @return
+     */
     public static String getMainImage(int hike_id){
         try{
             Connection connection= Database.connectToDatabase();
@@ -41,6 +45,11 @@ public class ImageRepository {
         return null;
     }
 
+    /**
+     * Returneaza calea imaginilor aferente unei drumetii
+     * @param hikeId id ul drumetiei
+     * @return
+     */
     public static List<ImageDB> getHikeImagePaths(int hikeId)
     {
         try {
@@ -63,6 +72,11 @@ public class ImageRepository {
         }
         return null;
     }
+
+    /**
+     * Sterge imaginile aferente unei drumetii
+     * @param imageDBS
+     */
     public static void deleteHikeImages(List<ImageDB> imageDBS)
     {
         try {
@@ -80,4 +94,75 @@ public class ImageRepository {
             sqlException.printStackTrace();
         }
     }
+    /**
+     * Insereaza imaginile respective unei drumetii
+     *
+     * @param imageDBS - lista de imagini de inserat
+     */
+    public void insertHikeImages(List<ImageDB> imageDBS) {
+        try {
+            Connection connection = Database.connectToDatabase();
+            System.out.println("IMAGES: " + imageDBS.size() + imageDBS);
+            String sql = "INSERT INTO images (path,hike_id) VALUES (?, ?) ";
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            System.out.println("IMAGES TO BE INSERTED : " + imageDBS.size());
+            for (ImageDB imageDB : imageDBS) {
+                preparedStatement.setString(1, imageDB.getPath());
+                preparedStatement.setInt(2, imageDB.getEntityId());
+                preparedStatement.addBatch();
+            }
+            preparedStatement.executeBatch();
+            preparedStatement.close();
+            connection.close();
+        } catch (SQLException sqlException) {
+            sqlException.printStackTrace();
+        }
+    }
+
+    /**
+     * Insereaza imaginile aferente unui traseu
+     * @param imageDBS
+     */
+        public void insertTrailImages(List<ImageDB> imageDBS){
+            try {
+                System.out.println("INSERT TRAIL IMAG");
+                Connection connection = Database.connectToDatabase();
+                System.out.println("IMAGES: " + imageDBS.size() + imageDBS);
+                String sql = "INSERT INTO trail_images (trail_id,path) VALUES (?, ?) ";
+                PreparedStatement preparedStatement = connection.prepareStatement(sql);
+                System.out.println("IMAGES TO BE INSERTED : " + imageDBS.size());
+                for (ImageDB imageDB : imageDBS) {
+                    preparedStatement.setInt(1, imageDB.getEntityId());
+                    preparedStatement.setString(2, imageDB.getPath());
+                    preparedStatement.addBatch();
+                }
+                preparedStatement.executeBatch();
+                preparedStatement.close();
+                connection.close();
+            } catch (SQLException sqlException) {
+                sqlException.printStackTrace();
+            }
+        }
+
+    /**
+     * Sterge imaginile aferente unui traseu
+     * @param imageDBS
+     */
+    public void deleteTrailImages(List<ImageDB> imageDBS)
+        {
+            try {
+                Connection connection = Database.connectToDatabase();
+                String sql = "DELETE FROM trail_images WHERE image_id = ?";
+                PreparedStatement preparedStatement = connection.prepareStatement(sql);
+                for (ImageDB imageDB : imageDBS) {
+                    preparedStatement.setInt(1, imageDB.getImageId());
+                    preparedStatement.addBatch();
+                }
+                preparedStatement.executeBatch();
+                preparedStatement.close();
+                connection.close();
+            } catch (SQLException sqlException) {
+                sqlException.printStackTrace();
+            }
+        }
 }

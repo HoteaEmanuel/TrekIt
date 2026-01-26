@@ -25,7 +25,6 @@ public class Hike {
      * Lista de notițe care îi corespunde
      */
     private List<Note> notes;
-    private WeatherInfo weatherInfo;
     private String location;
     /** Durata în secunde */
     private int duration;
@@ -39,14 +38,13 @@ public class Hike {
     private int trailId;
 
 
-    public Hike(String title, String location, double distance, int duration, Date date, List<ImageDB> imageDBS, List<Note> notes, WeatherInfo weatherInfo) {
+    public Hike(String title, String location, double distance, int duration, Date date, List<ImageDB> imageDBS, List<Note> notes) {
         this.title = title;
         this.location = location;
         this.distance = distance;
         this.duration = duration;
         this.imageDBS = imageDBS;
         this.notes = notes;
-        this.weatherInfo = weatherInfo;
     }
     /**
      * Creează un hike cu anumite date.
@@ -213,8 +211,10 @@ public class Hike {
     public void setDuration(int duration) {
         this.duration = duration;
     }
-
-
+    public void setMainImagePath(String path)
+    {
+        this.mainImagePath=path;
+    }
     public void setImages(List<ImageDB> imageDBS) {
         this.imageDBS = imageDBS;
     }
@@ -225,14 +225,6 @@ public class Hike {
 
     public void setNotes(List<Note> notes) {
         this.notes = notes;
-    }
-
-    public WeatherInfo getWeatherInfo() {
-        return weatherInfo;
-    }
-
-    public void setWeatherInfo(WeatherInfo weatherInfo) {
-        this.weatherInfo = weatherInfo;
     }
     public void setDifficulty(Difficulty difficulty)
     {
@@ -261,7 +253,7 @@ public class Hike {
                 "name='" + title + '\'' +
                 ", images=" + imageDBS +
                 ", notes=" + notes +
-                ", weatherInfo=" + weatherInfo +
+                ", weatherInfo="  +
                 ", distance=" + distance +
                 ", duration=" + duration +
                 ", difficulty= " + difficulty +

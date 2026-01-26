@@ -34,10 +34,10 @@ public class UserHikesController {
     @FXML
     private FontIcon orderIcon;
 
-    private ObservableList<Hike> hikes;
+    private static ObservableList<Hike> hikes;
     private boolean change = false;
     private HikeService hikeService;
-    private List<Hike> Hikes;
+    private static List<Hike> Hikes;
 
     /**
      * Initializare cu datele necesare, lista de drumetii etc
@@ -50,7 +50,9 @@ public class UserHikesController {
         hikes = FXCollections.observableArrayList();
         hikes.setAll(Hikes);
         order.setText("Order");
+        order.setDisable(true);
         orderIcon.setVisible(false);
+        if(Hikes.size()==0) noResults.setVisible(true);
         criteriiSortare.setValue("Sort By");
         criteriiSortare.getItems().addAll("Name", "Date", "Distance", "Difficulty");
         criteriiSortare.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
@@ -66,14 +68,16 @@ public class UserHikesController {
                     Hikes.add(hike);
                 }
             }
+            if(criteriiSortare.getValue().equals("Sort by")==false) order.setDisable(false);
             String orderText = order.getText();
-            if (order.getText().equals("Order")) {
+                if (order.getText().equals("Order")) {
                 order.setText("Ascending");
+                orderText=order.getText();
             }
 
             if (valoare.equals("Name")) {
-
-                SortingHikes.sortareNume(Hikes, orderText.equals("Ascending") ? -1 : 1);
+                System.out.println("SORTARE NUME :" + orderText);
+                SortingHikes.sortareNume(Hikes, orderText.equals("Ascending") ? 1 : -1);
             }
 
             if (valoare.equals("Date")) {
@@ -128,6 +132,7 @@ public class UserHikesController {
 
     /**
      * Metoda care schimba ordinea sortarii
+     * Daca ordinea era crescatoare -> descrecatoare si invers
      */
     public void toggleOrder() {
         List<Hike> Hikes = new ArrayList<>();
@@ -139,7 +144,7 @@ public class UserHikesController {
         } else order.setText("Ascending");
 
         String criteriu = criteriiSortare.getSelectionModel().selectedItemProperty().getValue().toString();
-
+        System.out.println("CRITERIU SORTARE:");
         System.out.println(criteriu + " " + ordineSortate);
         if (criteriu.equals("Name")) SortingHikes.sortareNume(Hikes, ordineSortate);
         else if (criteriu.equals("Distance")) SortingHikes.sortareDistanta(Hikes, ordineSortate);
@@ -152,9 +157,9 @@ public class UserHikesController {
         else orderIcon.setIconLiteral("fas-arrow-up");
     }
 
-    public void refreshHikes() {
+    public static  void refreshHikes() {
         Hikes = App.getContext().getAllHikes();
         hikes.setAll(Hikes);
-        hikeListView.refresh();
+//        hikeListView.refresh();
     }
 }

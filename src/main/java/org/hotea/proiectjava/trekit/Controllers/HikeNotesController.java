@@ -54,8 +54,6 @@ public class HikeNotesController {
             notesList.setVisible(false);
         }
 
-//        List<Note> noteLists= FXCollections.observableArrayList;
-
         btnBack.setOnAction(e -> {
             try {
                 ContentAreaController.getInstance().changeContent("/Fxml/UserHikes.fxml");
@@ -65,6 +63,10 @@ public class HikeNotesController {
         });
     }
 
+    /**
+     * Afiseaza detaliile unei notite cand aceasta este apasata
+     * @param selectedItem
+     */
     public void handleNoteClick(Object selectedItem) {
         try {
             NoteDetailsController.setNote((Note) selectedItem);

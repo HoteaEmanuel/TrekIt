@@ -7,6 +7,7 @@ import org.hotea.proiectjava.trekit.Models.Hike;
 import org.hotea.proiectjava.trekit.Models.User;
 import org.hotea.proiectjava.trekit.Repository.AuthRepository;
 import org.hotea.proiectjava.trekit.Repository.HikeRepository;
+import org.hotea.proiectjava.trekit.Repository.ImageRepository;
 import org.hotea.proiectjava.trekit.Services.AuthService;
 import org.hotea.proiectjava.trekit.Services.HikeService;
 import org.junit.jupiter.api.Assertions.*;
@@ -26,7 +27,8 @@ public class HikeServiceTest {
         Context context = new Context();
         App.setContext(context);
         HikeRepository hikeRepository = new HikeRepository();
-        HikeService hikeService = new HikeService(hikeRepository);
+        ImageRepository imageRepository= new ImageRepository();
+        HikeService hikeService = new HikeService(hikeRepository,imageRepository);
         User user = new User(8);
         App.getContext().setCurrentUser(user);
         Hike hike = new Hike("Drumetie Ignis", "Muntii Ignis - Maramures", 20, 20000, LocalDate.now(), LocalDate.now(), new Difficulty(2,"Medium"));
@@ -41,7 +43,8 @@ public class HikeServiceTest {
         Context context = new Context();
         App.setContext(context);
         HikeRepository hikeRepository = new HikeRepository();
-        HikeService hikeService = new HikeService(hikeRepository);
+        ImageRepository imageRepository=new ImageRepository();
+        HikeService hikeService = new HikeService(hikeRepository,imageRepository);
         User user=new User(8);
         App.getContext().setCurrentUser(user);
         Hike hike=hikeRepository.getHikeById(53);
@@ -54,7 +57,8 @@ public class HikeServiceTest {
         Context context = new Context();
         App.setContext(context);
         HikeRepository hikeRepository = new HikeRepository();
-        HikeService hikeService = new HikeService(hikeRepository);
+        ImageRepository imageRepository=new ImageRepository();
+        HikeService hikeService = new HikeService(hikeRepository,imageRepository);
         User user=new User(8);
         App.getContext().setCurrentUser(user);
         Hike hike=hikeRepository.getHikeById(55);
@@ -79,7 +83,8 @@ public class HikeServiceTest {
         Context context = new Context();
         App.setContext(context);
         HikeRepository hikeRepository = new HikeRepository();
-        HikeService hikeService = new HikeService(hikeRepository);
+        ImageRepository imageRepository=new ImageRepository();
+        HikeService hikeService = new HikeService(hikeRepository,imageRepository);
         User user = new User(8);
         App.getContext().setCurrentUser(user);
         List<Hike> hikes = hikeService.getHikesWithoutImages();

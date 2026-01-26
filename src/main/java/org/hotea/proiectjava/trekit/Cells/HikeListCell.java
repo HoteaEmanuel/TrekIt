@@ -1,10 +1,8 @@
 package org.hotea.proiectjava.trekit.Cells;
 
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.HBox;
 import org.hotea.proiectjava.trekit.Controllers.HikeItemController;
 import org.hotea.proiectjava.trekit.Models.Hike;
 
@@ -28,6 +26,11 @@ public class HikeListCell extends ListCell<Hike> {
         }
     }
 
+    /**
+     * Actualizeaza datele corespunzatoare unei celule UI
+     * @param hike - drumetie trimisa a care informatii vor fi actualizate in UI
+     * @param empty
+     */
     @Override
     protected void updateItem(Hike hike, boolean empty) {
         System.out.println("UPDATE - " + hike);
@@ -35,6 +38,7 @@ public class HikeListCell extends ListCell<Hike> {
         if (empty || hike == null) {
             setText(null);
             setGraphic(null);
+
         } else {
             hikeItemController.setHikeInfo(hike);
             setGraphic(content);

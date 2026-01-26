@@ -24,11 +24,11 @@
 .authentication-vertical-box {
     -fx-alignment: center-left;
     -fx-spacing: 20;
-    -fx-border-width: 1;  /* Eliminat 'px' */
+    -fx-border-width: 1;
     -fx-border-color: gray;
     -fx-padding: 20;
     -fx-border-radius: 10;
-    -fx-background-insets: 10;  /* Folosește insets în loc de margin */
+    -fx-background-insets: 10;
 }
 
 .input-field {
@@ -37,7 +37,7 @@
     -fx-border-radius: 6;
     -fx-border-color: gray;
     -fx-border-width: 1;
-    -fx-padding: 10;  /* Elimină spațiul extra după 10 */
+    -fx-padding: 10 25 10 15;
     -fx-font-size: 1.5em;
 }
 
@@ -87,4 +87,5 @@
 
 .error{
     -fx-text-fill: red;
+    -fx-text-size: 8;
 }

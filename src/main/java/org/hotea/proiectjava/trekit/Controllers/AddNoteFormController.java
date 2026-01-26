@@ -10,9 +10,7 @@ import org.hotea.proiectjava.trekit.Models.Note;
 import org.hotea.proiectjava.trekit.Services.NoteService;
 
 import java.io.IOException;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Date;
 
 /**
  * Controller care pentru adăugarea unei noi notițe la un hike
@@ -51,6 +49,7 @@ public class AddNoteFormController {
 
     /**
      * Metoda pentru crearea unei notițe, validarea datelor înainte de creere propriu-zisă
+     * Apeleaza serviciul de creare a unei notite
      * @throws EmptyFieldException
      * @throws Exception
      */

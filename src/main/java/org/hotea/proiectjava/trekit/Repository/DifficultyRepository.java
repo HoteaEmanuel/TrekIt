@@ -7,7 +7,15 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/**
+ * Repository aferent lucrului cu dificultatile
+ */
 public class DifficultyRepository {
+    /**
+     * Extrage o dificultate dupa nume
+     * @param name - numele dificultatii
+     * @return id aferent acestei dificultati
+     */
     public static int getDifficultyByName(String name) {
         Connection connection = Database.connectToDatabase();
         try {

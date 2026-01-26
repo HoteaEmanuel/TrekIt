@@ -104,6 +104,6 @@ public class Trail {
 
     @Override
     public String toString() {
-        return "TRAIL : " + name + " " + difficulty + " " + region;
+        return "TRAIL : " + id  + "  " +  name + " " + length + " " + difficulty + " " + region;
     }
 }

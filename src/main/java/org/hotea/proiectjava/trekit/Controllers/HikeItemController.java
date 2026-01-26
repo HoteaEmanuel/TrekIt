@@ -9,11 +9,9 @@ import org.hotea.proiectjava.trekit.Models.Hike;
 import org.hotea.proiectjava.trekit.Models.ImageDB;
 import org.hotea.proiectjava.trekit.Models.Trail;
 import org.hotea.proiectjava.trekit.Services.HikeService;
-import org.hotea.proiectjava.trekit.Services.TrailService;
 import org.hotea.proiectjava.trekit.Utils.TimeFormat;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -138,6 +136,9 @@ public class HikeItemController {
 
     }
 
+    /**
+     * Metoda care schimba scena la scena aferenta adaugarii unei notite
+     */
     public void toAddNote() {
         try {
             ContentAreaController.getInstance().changeContent("/Fxml/AddNoteForm.fxml");
@@ -147,6 +148,9 @@ public class HikeItemController {
         }
     }
 
+    /**
+     * Metoda care schimba scena la cea aferenta listei de notite a unei drumetii
+     */
     public void toViewNotes() {
         try {
             HikeNotesController.setHikeID(hike.getHikeId());
@@ -158,6 +162,9 @@ public class HikeItemController {
         }
     }
 
+    /**
+     * Schimba scena la form ul de editate a unei drumetii
+     */
     public void toEditHike() {
         try {
             HikeFormController.setEditHike(hike);

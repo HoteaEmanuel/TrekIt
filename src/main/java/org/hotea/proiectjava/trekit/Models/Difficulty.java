@@ -2,7 +2,7 @@ package org.hotea.proiectjava.trekit.Models;
 
 /**
  * Entitate
- * Reprezintă un nivel de dificultate
+ * Reprezintă un nivel de dificultate a unei drumetii sau traseu
  * Contine informații: id, nume dificultății
  */
 public class Difficulty {

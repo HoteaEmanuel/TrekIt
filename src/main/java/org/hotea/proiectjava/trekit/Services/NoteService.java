@@ -25,14 +25,27 @@ public class NoteService {
         noteRepository.insertNote(note);
     }
 
+    /**
+     * Stergea unei notite
+     * @param note
+     */
     public void deleteNote(Note note) {
         noteRepository.deleteNote(note.getNoteId());
     }
 
+    /**
+     * Salvarea unei notite, deja exitanta in BD
+     * @param note - notita care trebuie salvata
+     */
     public void saveNote(Note note) {
         noteRepository.saveNote(note);
     }
 
+    /**
+     * Returneaza lista de notite aferenta unei drumetii
+     * @param hikeId
+     * @return
+     */
     public List<Note> getNotes(int hikeId) {
         return noteRepository.getHikeNotes(hikeId);
     }

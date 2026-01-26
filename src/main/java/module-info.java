@@ -11,7 +11,8 @@ module org.hotea.proiectjava.trekit {
     requires org.kordamp.ikonli.javafx;
     requires javafx.web;
     requires jdk.jconsole;
-//    requires org.hotea.proiectjava.trekit;
+    requires javafx.base;
+    requires jdk.jfr;
 
 
     opens org.hotea.proiectjava.trekit to javafx.fxml;

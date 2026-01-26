@@ -2,6 +2,7 @@ package org.hotea.proiectjava.trekit.Services;
 
 import javafx.scene.image.Image;
 import org.hotea.proiectjava.trekit.App;
+import org.hotea.proiectjava.trekit.Controllers.UserHikesController;
 import org.hotea.proiectjava.trekit.Models.Difficulty;
 import org.hotea.proiectjava.trekit.Models.Hike;
 import org.hotea.proiectjava.trekit.Models.ImageDB;
@@ -14,77 +15,138 @@ import java.util.List;
 /**
  * Service pentru hike
  */
-public class  HikeService {
+public class HikeService {
     private final HikeRepository hikeRepository;
-    public HikeService(HikeRepository hikeRepository) {
+    private final ImageRepository imageRepository;
+
+    public HikeService(HikeRepository hikeRepository,ImageRepository imageRepository) {
         this.hikeRepository = hikeRepository;
+        this.imageRepository=imageRepository;
     }
 
-
+    /**
+     * Returneaza lista de drumetii a userului
+     * Apeleaza metoda aferenta repositoryului
+     * @return
+     */
     public List<Hike> getUserHikes() {
         return hikeRepository.getHikes();
     }
 
-    public List<Hike> getHikesWithoutImages(){
+    /**
+     * Returneaza lista de drumetii fara caile spre imagini
+     * Apeleaza metoda aferente din repository
+     * @return
+     */
+    public List<Hike> getHikesWithoutImages() {
         return hikeRepository.getHikesWithoutImages();
     }
 
+    /**
+     * Returneaza lista de drumetii recente
+     * Apeleaza metoda aferenta din repository
+     * @return
+     */
     public List<Hike> getRecentHikes() {
         return hikeRepository.getRecentHikes();
+    }
+    /**
+     * Returneaza lista de drumetii din ultimii *years* ani
+     * Apeleaza metoda aferenta din repository
+     * @return
+     */
+    public List<Hike> getHikesInPeriodYears(int years) {
+        return hikeRepository.getHikesInPeriodYears(years);
     }
 
     /**
      * Creeaza un hike
+     *
      * @param hike
      * @return
      */
     public int createHike(Hike hike) {
         System.out.println("CREATING HIKE SERVICE");
-        int diffId= DifficultyRepository.getDifficultyByName(hike.getDifficulty());
-        hike.setDifficulty(new Difficulty(diffId,hike.getDifficulty()));
-        int id= hikeRepository.insertHike(hike);
+        int diffId = DifficultyRepository.getDifficultyByName(hike.getDifficulty());
+        hike.setDifficulty(new Difficulty(diffId, hike.getDifficulty()));
+        int id = hikeRepository.insertHike(hike);
         App.getContext().refreshHikes();
         App.getContext().refreshRecentHikes();
         return id;
     }
 
     /**
-     * Editeaza un hike
+     * Editeaza un hike apeland metoda din repository
+     *
      * @param hike
      */
-    public void editHike(Hike hike)
-    {
+    public void editHike(Hike hike) {
         hikeRepository.editHike(hike);
         App.getContext().refreshHikes();
         App.getContext().refreshHikes();
     }
 
     /**
-     * Sterge un hike
+     * Sterge un hike apeleand o metoda din repository
+     *
      * @param hikeId
      */
     public void deleteHike(int hikeId) {
         hikeRepository.deleteHike(hikeId);
+        UserHikesController.refreshHikes();
         App.getContext().refreshHikes();
         App.getContext().refreshHikes();
     }
-    public Hike getHikeById(int hikeId)
-    {
+
+    public Hike getHikeById(int hikeId) {
         return hikeRepository.getHikeById(hikeId);
     }
+
+    /**
+     * Apeleaza metoda de inserarea de imagini pentru o drumetie
+     * @param imageDBS
+     */
     public void insertImages(List<ImageDB> imageDBS) {
         System.out.println("INSERTING IMAGES AFTER HIKE WAS CREATED");
         for (ImageDB imageDB : imageDBS)
             System.out.println(imageDB);
-//        imag.insertImages(imageDBS);
+        imageRepository.insertHikeImages(imageDBS);
     }
-    public List<ImageDB> imagePaths(int hikeId)
+
+    /**
+     * Returneaza cel mai vechi ani a tuturor drumetiilor corespunzatoare unui utilizator
+     * Apeleaza metoda aferenta din repository
+     * @return
+     */
+    public int getEarliestHikeYear()
     {
-       return ImageRepository.getHikeImagePaths(hikeId);
+        return hikeRepository.getEarliestHikeYear();
     }
-    public void deleteImages(List<ImageDB> images)
-    {
-        ImageRepository.deleteHikeImages(images);
+
+    /**
+     * Returneaza lista de drumetii care s-au desfasurat intr un an anume
+     * @param year
+     * @return
+     */
+    public List<Hike> getHikesByYear(int year){
+        return hikeRepository.getHikesByYear(year);
+    }
+
+    /**
+     * Returneaza lista cu caile imaginilor aferente unei drumetii
+     * @param hikeId - id ul drumetiei
+     * @return
+     */
+    public List<ImageDB> imagePaths(int hikeId) {
+        return imageRepository.getHikeImagePaths(hikeId);
+    }
+
+    /**
+     * Sterge imaginile aferente unei drumetii transmise
+     * @param images - caile imaginilor de sters
+     */
+    public void deleteImages(List<ImageDB> images) {
+        imageRepository.deleteHikeImages(images);
     }
 
 }

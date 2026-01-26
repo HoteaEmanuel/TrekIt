@@ -13,7 +13,11 @@ import org.hotea.proiectjava.trekit.App;
 import org.hotea.proiectjava.trekit.Exceptii.SignUpException;
 import org.hotea.proiectjava.trekit.Services.AuthService;
 import org.hotea.proiectjava.trekit.Views.ViewFactory;
+import org.kordamp.ikonli.javafx.FontIcon;
 
+/**
+ * Controller pentru inregistrarea utilizatorului
+ */
 public class SignUpController {
     @FXML
     private VBox sideBar;
@@ -32,10 +36,13 @@ public class SignUpController {
     @FXML
     private PasswordField passwordInput;
     @FXML
+    private TextField passwordVisible;
+    @FXML
     private Label error;
     @FXML
     private Button signUpBtn;
-
+    @FXML
+    private FontIcon eyeIcon;
     private AuthService authService;
     public void initialize() {
         authService= App.getContext().getAuthService();
@@ -43,13 +50,47 @@ public class SignUpController {
         mainContent.prefWidthProperty().bind(root.widthProperty().multiply(0.66));
         verticalAuthContainer.prefWidthProperty().bind(root.widthProperty().multiply(0.4));
         error.setText("");
+        passwordInput.textProperty().bindBidirectional(passwordVisible.textProperty());
+        passwordInput.prefWidthProperty().bindBidirectional(passwordVisible.prefWidthProperty());
+        passwordInput.prefHeightProperty().bindBidirectional(passwordVisible.prefHeightProperty());
+
+
+        passwordVisible.setManaged(false);
+        passwordVisible.setVisible(false);
+        eyeIcon.setIconLiteral("far-eye");
+        eyeIcon.setOnMouseClicked(e->{
+            if(eyeIcon.getIconLiteral().equals("far-eye")) {
+                eyeIcon.setIconLiteral("far-eye-slash");
+                passwordInput.setVisible(false);
+//                passwordInput.setManaged(false);
+                passwordVisible.setManaged(true);
+                passwordVisible.setVisible(true);
+
+            }
+            else {
+                eyeIcon.setIconLiteral("far-eye");
+                passwordVisible.setManaged(true);
+                passwordInput.setVisible(true);
+//                passwordVisible.setManaged(false);
+                passwordVisible.setVisible(false);
+
+            }
+        });
 
     }
 
+    /**
+     * La apasarea "Login" navigheaza la pagina de logare
+     * @param event
+     */
     public void handleLoginLink(ActionEvent event) {
         ViewFactory.getInstance().changeScene("/Fxml/Login.fxml", "TrekIt");
     }
 
+    /**
+     * Valideaza input urile pentru inregistrare
+     * Apeleaza serviciul de autentificare pentru verificarea finala
+     */
     public void handleSignUp() {
         signUpBtn.setText("Creating the account...");
         if(emailInput.getText().trim().equals("") || firsNameInput.getText().trim().equals("") || lastNameInput.getText().trim().equals("") || passwordInput.getText().trim().equals(""))
@@ -68,7 +109,7 @@ public class SignUpController {
             signUpBtn.setText("Sign Up");
         }
         if (App.getContext().getCurrentUser() != null) {
-            ViewFactory.getInstance().changeScene("/Fxml/Home.fxml", "TrekIt");
+            ViewFactory.getInstance().changeScene("/Fxml/Login.fxml", "TrekIt");
         }
     }
 }

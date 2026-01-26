@@ -7,21 +7,26 @@ package org.hotea.proiectjava.trekit.Models;
  */
 public class ImageDB {
     private String path;
-    private int hike_id;
+    private int entityId;
     private int imageId;
 
-    public ImageDB(int imageId, int hikeId, String path) {
+    public ImageDB(int imageId, int entityId, String path) {
         this.imageId = imageId;
         this.path = path;
-        this.hike_id = hike_id;
+        this.entityId=entityId;
+    }
+    public ImageDB(String path, int entityId)
+    {
+        this.path=path;
+        this.entityId=entityId   ;
     }
 
     public String getPath() {
         return path;
     }
 
-    public int getHikeId() {
-        return hike_id;
+    public int getEntityId() {
+        return entityId;
     }
 
     public int getImageId() {
@@ -30,6 +35,6 @@ public class ImageDB {
 
     @Override
     public String toString() {
-        return "Image DB: " + path + "  " + hike_id;
+        return "Image DB: " + path + "  " + entityId;
     }
 }

@@ -8,44 +8,60 @@ import java.util.*;
  * Clasa utilitara pentru sortare dupa diferite criterii: nume, distanta, durata, data, dificultate
  */
 public class SortingHikes {
+    /**
+     * Sortarea drumetiilor dupa nume
+     * @param hikes - lista de drumetii
+     * @param order - ordinea de sortare 1 - crescator altfel descrescator
+     * @return
+     */
     public static List<Hike> sortareNume(List<Hike> hikes, int order) {
-//        Collections.sort(hikes, new Comparator<Hike>() {
-//            @Override
-//            public int compare(Hike o1, Hike o2) {
-//                if(o1.getTitle().equals(o2.getTitle())) return 0;
-//                int result=o1.getTitle().compareTo(o2.getTitle());
-//                if(order==1)
-//                return result;
-//                return -result;
-//            }
-//        });
         if (order == 1)
             hikes.sort(Comparator.comparing(Hike::getTitle));
         else hikes.sort(Comparator.comparing(Hike::getTitle).reversed());
         return hikes;
     }
-
+    /**
+     * Sortarea drumetiilor dupa distanta
+     * @param hikes - lista de drumetii
+     * @param order - ordinea de sortare 1 - crescator altfel descrescator
+     * @return
+     */
     public static List<Hike> sortareDistanta(List<Hike> hikes, int order) {
         if (order == 1)
             hikes.sort(Comparator.comparing(Hike::getDistance));
         else hikes.sort(Comparator.comparing(Hike::getDistance).reversed());
         return hikes;
     }
-
+    /**
+     * Sortarea drumetiilor dupa data
+     * @param hikes - lista de drumetii
+     * @param order - ordinea de sortare 1 - crescator altfel descrescator
+     * @return
+     */
     public static List<Hike> sortareData(List<Hike> hikes, int order) {
         if (order == 1)
             hikes.sort(Comparator.comparing(Hike::getStartDate));
         else hikes.sort(Comparator.comparing(Hike::getStartDate).reversed());
         return hikes;
     }
-
+    /**
+     * Sortarea drumetiilor dupa durata
+     * @param hikes - lista de drumetii
+     * @param order - ordinea de sortare 1 - crescator altfel descrescator
+     * @return
+     */
     public static List<Hike> sortareDurata(List<Hike> hikes, int order) {
         if (order == 1)
             hikes.sort(Comparator.comparing(Hike::getDuration));
         else hikes.sort(Comparator.comparing(Hike::getDuration).reversed());
         return hikes;
     }
-
+    /**
+     * Sortarea drumetiilor dupa dificultate
+     * @param hikes - lista de drumetii
+     * @param order - ordinea de sortare 1 - crescator altfel descrescator
+     * @return
+     */
     public static List<Hike> sortareDificultate(List<Hike> hikes, int order) {
         Map<String, Integer> mapDif = new HashMap<>();
         mapDif.put("Easy", 1);

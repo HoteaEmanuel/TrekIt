@@ -1,7 +1,6 @@
 package org.hotea.proiectjava.trekit.Controllers;
 
 import javafx.fxml.FXML;
-import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
@@ -42,6 +41,9 @@ public class NoteDetailsController {
         note = notita;
     }
 
+    /**
+     * Navigheaza inapoi
+     */
     public void backBtnAction() {
         try {
             ContentAreaController.getInstance().changeContent("/Fxml/UserHikes.fxml");
@@ -50,11 +52,17 @@ public class NoteDetailsController {
         }
     }
 
+    /**
+     * Apeleaza serviciul de stergere a unei notite
+     */
     public void deleteBtnAction() {
         noteService.deleteNote(note);
         backBtnAction();
     }
 
+    /**
+     * Apeleaza serviciul de salvarea a unei notite cu noile date
+     */
     public void saveBtnAction() {
         System.out.println("SAVING NOTE : " + note);
         noteService.saveNote(new Note(note.getNoteId(), noteTitle.getText(), noteDescription.getText(), note.getCreatedAt()));

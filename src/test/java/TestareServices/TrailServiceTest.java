@@ -7,6 +7,7 @@ import org.hotea.proiectjava.trekit.Models.Difficulty;
 import org.hotea.proiectjava.trekit.Models.Note;
 import org.hotea.proiectjava.trekit.Models.Region;
 import org.hotea.proiectjava.trekit.Models.Trail;
+import org.hotea.proiectjava.trekit.Repository.ImageRepository;
 import org.hotea.proiectjava.trekit.Repository.TrailRepository;
 import org.hotea.proiectjava.trekit.Services.TrailService;
 import org.junit.jupiter.api.Test;
@@ -22,7 +23,8 @@ public class TrailServiceTest {
         Context context= new Context();
         App.setContext(context);
         TrailRepository trailRepository=new TrailRepository();
-        TrailService trailService=new TrailService(trailRepository);
+        ImageRepository imageRepository=new ImageRepository();
+        TrailService trailService=new TrailService(trailRepository,imageRepository);
         Region region=new Region(1,"Făgăraș");
         Difficulty difficulty=new Difficulty(1,"Easy");
 

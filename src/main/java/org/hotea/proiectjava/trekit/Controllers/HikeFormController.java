@@ -16,7 +16,6 @@ import org.hotea.proiectjava.trekit.Models.Hike;
 import org.hotea.proiectjava.trekit.Models.ImageDB;
 import org.hotea.proiectjava.trekit.Models.Trail;
 import org.hotea.proiectjava.trekit.Services.HikeService;
-import org.hotea.proiectjava.trekit.Services.ImageService;
 
 import java.io.File;
 import java.io.IOException;
@@ -154,7 +153,7 @@ public class HikeFormController {
     /**
      * Acțiunea realizată la submiterea formului
      * Creare sau editare, se comportă dinamic
-     *
+     * Apeleaza serviciul de creare sau editare a unei drumetii
      * @throws EmptyFieldException
      * @throws Exception
      */
@@ -168,14 +167,15 @@ public class HikeFormController {
             if (locationInput.getText().trim().length() == 0) throw new EmptyFieldException("The location is required");
             if (startDateInput.getValue() == null || endDateInput.getValue() == null)
                 throw new EmptyFieldException("The date is required");
-
-
-//            if(diffChoiceBox.getSelectionModel().getSelectedItem().toString().equals("Difficulty level"))
-//                throw new EmptyFieldException("You need to select a difficulty level");
             if (startDateInput.getValue().isAfter(endDateInput.getValue())) {
                 throw new Exception("The end date is before the start date");
             }
             if (distanceInput.getText().trim().length() == 0) throw new EmptyFieldException("The distance is required");
+            try {
+                double d = Double.parseDouble(distanceInput.getText().trim());
+            } catch (NumberFormatException e) {
+                throw new NumberFormatException("Invalid distance");
+            }
             if (days.getValue() == 0 && hours.getValue() == 0 && minutes.getValue() == 0)
                 throw new EmptyFieldException("Enter a valid duration");
 
@@ -220,19 +220,17 @@ public class HikeFormController {
                 for (Node node : imagesPane.getChildren()) {
                     ImageView imageView = (ImageView) node;
                     uploadingImages.add(imageView.getImage());
-//                    imageDBS.add(new ImageDB(imageView.getImage().getUrl(), newHikeId));
+                    imageDBS.add(new ImageDB(imageView.getImage().getUrl(), newHikeId));
                 }
 
                 if (imageDBS.size() != 0)
                     hikeService.insertImages(imageDBS);
+
                 if(deleteImages.size()!=0)
                     hikeService.deleteImages(deleteImages);
                 System.out.println("INSERT IMAGES");
                 ContentAreaController.getInstance().changeContent("/Fxml/Home.fxml");
             } catch (IOException ioException) {
-
-//                if (ioException.getMessage()=="The location is required") titleError.setText(ioException.getMessage());
-//                if (ioException.getMessage()=="The title is required") titleError.setText(ioException.getMessage());
                 ioException.printStackTrace();
             }
         } catch (Exception e) {
@@ -276,6 +274,9 @@ public class HikeFormController {
         }
     }
 
+    /**
+     * Deschide fereastra care permite alegerea unei imagini
+     */
     public void openFileUpload() {
         imagesPane.setManaged(true);
         imagesPane.setHgap(10);
@@ -305,13 +306,29 @@ public class HikeFormController {
         difficultyError.setManaged(false);
     }
 
+    /**
+     * Seteaza trail ul aferent
+     * @param trail
+     */
     public static void setTrail(Trail trail) {
-        HikeFormController.trailRef = trail;
+        trailRef = trail;
+
     }
+
+    /**
+     * Metoda folosita pentru a seta imaginile unei drumetii
+     * Folosita pentru ca imaginile sa apara in form ul de editare
+     * @param images
+     */
     public static void setHikeImages(List<ImageDB> images)
     {
         hikeImages=images;
     }
+
+    /**
+     * Seteaza drumetia de editat
+     * @param hike
+     */
     public static void setEditHike(Hike hike) {
         editHike = hike;
     }

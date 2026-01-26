@@ -9,6 +9,7 @@ import org.hotea.proiectjava.trekit.App;
 import org.hotea.proiectjava.trekit.Exceptii.LoginException;
 import org.hotea.proiectjava.trekit.Services.AuthService;
 import org.hotea.proiectjava.trekit.Views.ViewFactory;
+import org.kordamp.ikonli.javafx.FontIcon;
 
 /**
  * Controller pentru pagina de login
@@ -32,20 +33,41 @@ public class LoginController {
     @FXML
     private PasswordField passwordInput;
     @FXML
+    private TextField passwordVisible;
+    @FXML
+    private FontIcon eyeIcon;
+    @FXML
     private Label error;
     private AuthService authService;
 
     public void initialize() {
-        this.authService= App.getContext().getAuthService();
+        this.authService = App.getContext().getAuthService();
         sideBar.prefWidthProperty().bind(root.widthProperty().multiply(0.33));
         mainContent.prefWidthProperty().bind(root.widthProperty().multiply(0.66));
         verticalAuthContainer.prefWidthProperty().bind(root.widthProperty().multiply(0.4));
+        passwordInput.textProperty().bindBidirectional(passwordVisible.textProperty());
+        passwordInput.prefWidthProperty().bindBidirectional(passwordVisible.prefWidthProperty());
+        passwordInput.prefHeightProperty().bindBidirectional(passwordVisible.prefHeightProperty());
+        eyeIcon.setIconLiteral("far-eye");
+        passwordInput.setManaged(true);
+        passwordVisible.setManaged(false);
+        eyeIcon.setOnMouseClicked(e -> {
+            if (eyeIcon.getIconLiteral().equals("far-eye")) {
+                eyeIcon.setIconLiteral("far-eye-slash");
+                passwordInput.setVisible(false);
+//                passwordInput.setManaged(false);
+                passwordVisible.setManaged(true);
+                passwordVisible.setVisible(true);
 
-//        if(App.getContext().getCurrentUser()!=null)
-//        {
-//            System.out.println("Logged user");
-//            ViewFactory.getInstance().changeScene("/Fxml/Home.fxml","Dashboard");
-//        }
+            } else {
+                eyeIcon.setIconLiteral("far-eye");
+                passwordVisible.setManaged(true);
+                passwordInput.setVisible(true);
+//                passwordVisible.setManaged(false);
+                passwordVisible.setVisible(false);
+
+            }
+        });
     }
 
     /**
@@ -60,8 +82,7 @@ public class LoginController {
      */
     public void handleLogin() {
         logInBtn.setText("Loggin...");
-        if(emailInput.getText().trim().equals("") || passwordInput.getText().trim().equals(""))
-        {
+        if (emailInput.getText().trim().equals("") || passwordInput.getText().trim().equals("")) {
             error.setText("Empty fields - please provide the valid information");
             logInBtn.setText("Log in");
             return;
@@ -79,4 +100,4 @@ public class LoginController {
             logInBtn.setText("Log in");
         }
     }
-    }
+}

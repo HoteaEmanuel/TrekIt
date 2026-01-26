@@ -7,11 +7,11 @@
 <?import javafx.scene.text.*?>
 <?import org.kordamp.ikonli.javafx.*?>
 
-<AnchorPane maxWidth="600.0" prefHeight="279.0" styleClass="hikeContainer" stylesheets="@../Css/Hike.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.TrailItemController">
+<AnchorPane maxWidth="863.0" prefHeight="303.0" prefWidth="725.0" styleClass="hikeContainer" stylesheets="@../Css/Hike.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.TrailItemController">
     <children>
         <HBox layoutX="6.0" layoutY="13.0" maxWidth="500" prefHeight="248.0" style="-fx-padding: 10;">
             <children>
-                <VBox prefHeight="227.0" prefWidth="610.0" style="-fx-spacing: 10;">
+                <VBox prefHeight="227.0" prefWidth="387.0" style="-fx-spacing: 10;">
                     <children>
                         <HBox prefHeight="27.0" prefWidth="446.0">
                             <children>
@@ -51,10 +51,10 @@
                                 </Label>
                             </children>
                         </HBox>
-                  <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                  <AnchorPane prefHeight="78.0" prefWidth="459.0">
                      <children>
-                              <Button fx:id="btnCreateHikeFromTrail" mnemonicParsing="false" onAction="#toCreateHike" prefHeight="40.0" prefWidth="168.0" text="Create hike" />
-                        <Button fx:id="deleteTrailBtn" layoutX="190.0" mnemonicParsing="false" onAction="#deleteTrail" prefHeight="40.0" prefWidth="100.0" text="Delete" />
+                        <Button fx:id="deleteTrailBtn" mnemonicParsing="false" onAction="#deleteTrail" prefHeight="40.0" prefWidth="100.0" text="Delete" />
+                        <Button fx:id="btnEditTrail" layoutX="127.0" mnemonicParsing="false" onAction="#toEditTrail" prefHeight="40.0" prefWidth="84.0" text="Edit" />
                      </children>
                   </AnchorPane>
                     </children>
@@ -62,36 +62,21 @@
             </children>
         </HBox>
         <!--        <Button layoutX="639.0" layoutY="222.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="83.0" text="Edit" />-->
-        <VBox alignment="TOP_RIGHT" layoutX="635.0" layoutY="29.0" prefHeight="23.0" prefWidth="84.0" style="-fx-alignment: RIGHT;">
+        <VBox alignment="TOP_RIGHT" layoutX="635.0" layoutY="13.0" prefHeight="23.0" prefWidth="84.0" style="-fx-alignment: RIGHT;">
             <children>
+                            <FontIcon fx:id="checked" iconLiteral="fas-check" iconSize="10" text="" wrappingWidth="14.0" />
                 <Label fx:id="hasHike" alignment="BASELINE_RIGHT" prefHeight="26.0" prefWidth="126.0" text="">
                     <font>
                         <Font name="System Bold" size="15.0" />
                     </font>
-                    <graphic>
-                        <FontIcon fx:id="checked" iconLiteral="fas-check" iconSize="10" text="" wrappingWidth="14.0" />
-                    </graphic>
                 </Label>
             </children>
         </VBox>
-
-        <ImageView fx:id="trailImage2" fitHeight="150" fitWidth="150" layoutX="433.0" layoutY="31.0" preserveRatio="false" styleClass="hikeImage">
+        <ImageView fx:id="trailImage1" fitHeight="152.0" fitWidth="242.0" layoutX="418.0" layoutY="21.0" preserveRatio="false" styleClass="hikeImage">
             <clip>
                 <Rectangle height="150" width="150" />
             </clip>
         </ImageView>
-
-        <ImageView fx:id="trailImage3" fitHeight="150.0" fitWidth="150" layoutX="560.0" layoutY="47.0" preserveRatio="false" rotate="5" styleClass="hikeImage">
-            <clip>
-                <Rectangle height="150" width="150" />
-            </clip>
-        </ImageView>
-        <ImageView fx:id="trailImage1" fitHeight="150" fitWidth="150" layoutX="372.0" layoutY="37.0" preserveRatio="false" rotate="-5" styleClass="hikeImage">
-            <clip>
-                <Rectangle height="150" width="150" />
-            </clip>
-        </ImageView>
-      <Button fx:id="btnEditTrail" onAction="#toEditTrail" layoutX="668.0" layoutY="173.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="84.0" text="Edit" />
 
     </children>
 </AnchorPane>

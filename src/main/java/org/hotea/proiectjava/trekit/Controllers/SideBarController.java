@@ -1,18 +1,44 @@
 package org.hotea.proiectjava.trekit.Controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
+import org.hotea.proiectjava.trekit.App;
 import org.hotea.proiectjava.trekit.Views.ViewFactory;
+import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.IOException;
 
 /**
  * Controller pentru sideBar, responsabil cu navigarea in aplicatie
+ * Sidebar ul se situeaza pe partea stanga si permite navigarea
  */
 public class SideBarController {
 
     @FXML
     private AnchorPane sideBar;
+    @FXML
+    private Button trails;
+    @FXML
+    private Button home;
+    @FXML
+    private FontIcon homeIcon;
+    @FXML
+    private Button userHikes;
+    @FXML
+    private Button statistics;
+    @FXML
+    private FontIcon statisticsIcon;
+    @FXML
+    private Button addHike;
+    @FXML
+    private FontIcon addHikeIcon;
+    @FXML
+    private FontIcon userHikesIcon;
+    @FXML
+    private Button addTrail;
+    @FXML
+    private FontIcon addTrailIcon;
 
     /**
      * Metoda care redirectioneaza la pagina de home
@@ -26,7 +52,7 @@ public class SideBarController {
     }
 
     /**
-     * Metoda care redirectioneaza la pagina de add Hike
+     * Metoda care redirectioneaza la pagina de adaugare de drumetie
      */
     public void toAddHikePage() {
         try {
@@ -35,6 +61,23 @@ public class SideBarController {
             HikeFormController.setEditHike(null);
             HikeFormController.setHikeImages(null);
             ContentAreaController.getInstance().changeContent("/Fxml/HikeForm.fxml");
+        } catch (IOException io) {
+            io.printStackTrace();
+        }
+    }
+
+    /**
+     * Metoda care redirectioneaza ADMIN ul la pagina de adaugare de trail
+     */
+    public void toAddTrailPage(){
+        try {
+            System.out.println("HERE");
+//            HikeFormController.setTrail(null);
+//            HikeFormController.setEditHike(null);
+//            HikeFormController.setHikeImages(null);
+            TrailFormController.setTrail(null);
+            TrailFormController.setTrailImages(null);
+            ContentAreaController.getInstance().changeContent("/Fxml/TrailForm.fxml");
         } catch (IOException io) {
             io.printStackTrace();
         }
@@ -67,6 +110,7 @@ public class SideBarController {
      * Metoda care redirectioneaza la pagina de start, de logare
      */
     public void handleLogOut() {
+        App.getContext().getAuthService().logOut();
         ViewFactory.getInstance().changeScene("/Fxml/Login.fxml", "TrekIt");
     }
 
@@ -83,6 +127,22 @@ public class SideBarController {
     }
 
     public void initialize() {
-
+        if(App.getContext().getCurrentUser().getEmail().equals("admin@test"))
+        {
+            userHikes.setManaged(false);
+            userHikesIcon.setManaged(false);
+            statistics.setManaged(false);
+            statistics.setManaged(false);
+            statisticsIcon.setManaged(false);
+            addHike.setManaged(false);
+            addHikeIcon.setManaged(false);
+            addHikeIcon.setVisible(false);
+            home.setManaged(false);
+            homeIcon.setManaged(false);
+        }
+        else {
+            addTrail.setManaged(false);
+            addTrailIcon.setManaged(false);
+        }
     }
 }

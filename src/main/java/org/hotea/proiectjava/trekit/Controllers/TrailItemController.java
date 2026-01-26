@@ -1,18 +1,15 @@
 package org.hotea.proiectjava.trekit.Controllers;
 
-import com.sun.tools.jconsole.JConsoleContext;
-import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Paint;
-import javafx.scene.web.WebView;
 import org.hotea.proiectjava.trekit.App;
 import org.hotea.proiectjava.trekit.DTO.Trail_ImageDTO;
 import org.hotea.proiectjava.trekit.Models.Hike;
-import org.hotea.proiectjava.trekit.Models.Location;
+import org.hotea.proiectjava.trekit.Models.ImageDB;
 import org.hotea.proiectjava.trekit.Models.Trail;
 import org.hotea.proiectjava.trekit.Services.TrailService;
 import org.hotea.proiectjava.trekit.Utils.TimeFormat;
@@ -20,10 +17,11 @@ import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.File;
 import java.io.IOException;
-import java.net.URL;
 import java.util.List;
-import java.util.Map;
 
+/**
+ * Controller pentru un traseu
+ */
 public class TrailItemController {
     @FXML
     private Label trailTitle;
@@ -36,28 +34,57 @@ public class TrailItemController {
     @FXML
     private Label difficultyLevel;
     @FXML
-    private Button btnCreateHikeFromTrail;
-    @FXML
     private Label hasHike;
     @FXML
     private FontIcon checked;
     @FXML
     private ImageView trailImage1;
     @FXML
-    private ImageView trailImage2;
+    private Button deleteTrailBtn;
     @FXML
-    private ImageView trailImage3;
+    private Button btnEditTrail;
 
     private static TrailService trailService;
-    List<Trail_ImageDTO> trailImages;
+    List<ImageDB> trailImages;
     private Trail trail;
 
     public void initialize() {
         this.trailService = App.getContext().getTrailService();
-        trailImages= trailService.getTrailImages();
+        trailImages = trailService.getAllTrailImages();
+//        trailService.getTrailImages(trail.getId());
+        if (App.getContext().getCurrentUser().isAdmin() == false) {
+            deleteTrailBtn.setManaged(false);
+            btnEditTrail.setManaged(false);
+        }
         checked.setVisible(false);
     }
 
+    /**
+     * Apeleaza serviciul de stergere a unui traseu
+     */
+    public void deleteTrail() {
+        trailService.deleteTrail(trail.getId());
+        App.getContext().refreshTrails();
+    }
+
+    /**
+     * Navigheaza la formul de editare a unui traseu
+     */
+    public void toEditTrail() {
+        try {
+            System.out.println("TRAIL HERE: " + trail);
+            TrailFormController.setTrail(trail);
+            TrailFormController.setTrailImages(trailService.getTrailImages(trail.getId()));
+            ContentAreaController.getInstance().changeContent("/Fxml/TrailForm.fxml");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Navigheaza la formul de crearea a unei drumetii corespunzatoare acestui traseu
+     */
     public void toCreateHike() {
         try {
             HikeFormController.setTrail(trail);
@@ -69,6 +96,10 @@ public class TrailItemController {
         }
     }
 
+    /**
+     * Seteaza informatiile in UI ale unui traseu
+     * @param trail
+     */
     public void setTrailInfo(Trail trail) {
         this.trail = trail;
         System.out.println("TRAIL DIN TRAIL INFO : " + trail);
@@ -92,29 +123,26 @@ public class TrailItemController {
             }
         }
 
-        trailImage2.toFront();
         trailImage1.setImage(null);
-        trailImage2.setImage(null);
-        trailImage3.setImage(null);
 //        Map<Long, List<Trail_ImageDTO>> imagesByTrail =
 //                trailImages.stream().collect(Collectors.groupingBy(Trail_ImageDTO::getTrailId));
         System.out.println("TRAIL IMAGE: " + trailImages.size());
 //        System.out.println("ALL TRAILS: " + trail);
-        for (Trail_ImageDTO dto : trailImages) {
-            if (dto.getTrailId() == trail.getId() || dto.getImagePath().contains(trail.getName())) {
+        System.out.println("TRAIL IMAGES: " + trailImages);
+        for (ImageDB dto : trailImages) {
+            if (dto.getEntityId() == trail.getId() || dto.getPath().contains(trail.getName())) {
 
-                Image image = new Image(
-                        getClass().getResourceAsStream(dto.getImagePath())
-                );
-
-                if (trailImage1.getImage() == null) {
-                    trailImage1.setImage(image);
-                } else if (trailImage2.getImage() == null) {
-                    trailImage2.setImage(image);
-                } else if (trailImage3.getImage() == null) {
-                    trailImage3.setImage(image);
-                    break;
+                File imageFile = new File(dto.getPath());
+                if (imageFile.exists()) {
+                    Image image = new Image(imageFile.toURI().toString());
+                    if (trailImage1.getImage() == null) {
+                        trailImage1.setImage(image);
+                    }
+                } else {
+                    System.out.println("Imaginea nu există: " + dto.getPath());
                 }
+
+
             }
         }
 

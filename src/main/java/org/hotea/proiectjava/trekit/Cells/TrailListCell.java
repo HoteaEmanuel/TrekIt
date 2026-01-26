@@ -3,9 +3,7 @@ package org.hotea.proiectjava.trekit.Cells;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.AnchorPane;
-import org.hotea.proiectjava.trekit.Controllers.NoteItemController;
 import org.hotea.proiectjava.trekit.Controllers.TrailItemController;
-import org.hotea.proiectjava.trekit.Models.Note;
 import org.hotea.proiectjava.trekit.Models.Trail;
 
 import java.io.IOException;

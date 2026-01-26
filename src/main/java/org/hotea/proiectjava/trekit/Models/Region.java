@@ -2,7 +2,7 @@ package org.hotea.proiectjava.trekit.Models;
 
 /**
  * Entitate
- * Reprezintă o regiune geografică, referitoare la un trail
+ * Reprezintă o regiune geografică referitoare la un traseu
  * Conține informații: id, nume
  */
 public class Region {
@@ -23,6 +23,10 @@ public class Region {
     {
         this.name=name;
     }
+    public Region(int id)
+    {
+        this.id=id;
+    }
     public int getRegionId(){
         return id;
     }
@@ -35,6 +39,6 @@ public class Region {
     }
     @Override
     public String toString(){
-        return "REGIUNEA : " + name;
+        return "REGIUNEA : " + id + " " + name;
     }
 }

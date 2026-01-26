@@ -4,13 +4,12 @@ import javafx.application.Application;
 import javafx.stage.Stage;
 import org.hotea.proiectjava.trekit.Context.Context;
 import org.hotea.proiectjava.trekit.Database.Database;
+import org.hotea.proiectjava.trekit.Models.User;
 import org.hotea.proiectjava.trekit.Repository.AuthRepository;
 import org.hotea.proiectjava.trekit.Repository.UserRepository;
 import org.hotea.proiectjava.trekit.Services.AuthService;
 import org.hotea.proiectjava.trekit.Services.UserService;
 import org.hotea.proiectjava.trekit.Views.ViewFactory;
-
-import javax.swing.text.View;
 
 public class App extends Application {
     private static Context context;
@@ -27,7 +26,9 @@ public class App extends Application {
 
         ViewFactory.getInstance().setPrimaryStage(stage);
         stage.setResizable(false);
-        ViewFactory.getInstance().showLogin();
+//        App.getContext().setCurrentUser(new User("admin@test","asdasdasd"));
+//        App.getContext().getCurrentUser().setIsAdmin();
+        ViewFactory.getInstance().changeScene("/Fxml/Login.fxml", "TrekIt");
 
     }
 
