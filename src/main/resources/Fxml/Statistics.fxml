@@ -12,29 +12,29 @@
                 <Font name="Times New Roman Italic" size="24.0" />
             </font>
         </Label>
-        <ScrollPane fitToHeight="false" fitToWidth="true" layoutX="10.0" layoutY="59.0" prefHeight="614.0" prefWidth="790.0">
+        <ScrollPane fitToHeight="false" fitToWidth="true" layoutX="10.0" layoutY="91.0" prefHeight="582.0" prefWidth="790.0">
             <content>
                 <VBox>
                     <children>
-                        <VBox prefHeight="762.0" prefWidth="769.0" style="-fx-spacing: 5; -fx-padding: 10;">
+                        <VBox prefHeight="518.0" prefWidth="789.0" style="-fx-spacing: 5; -fx-padding: 10;">
                             <children>
                                 <HBox prefHeight="22.0" prefWidth="755.0">
                                     <children>
-                                        <Label prefHeight="20.0" prefWidth="78.0" text="Total Hikes:">
+                                        <Label fx:id="hikesLabel" prefHeight="27.0" text="Total Hikes: ">
                                             <font>
                                                 <Font size="14.0" />
                                             </font>
                                         </Label>
-                                        <Label fx:id="totalHikes" prefHeight="22.0" prefWidth="407.0" text="Label">
+                                        <Label fx:id="hikesCount" prefHeight="11.0" prefWidth="407.0" text="Label">
                                             <font>
-                                                <Font name="System Bold" size="15.0" />
+                                                <Font name="System Bold" size="18.0" />
                                             </font>
                                         </Label>
                                     </children>
                                 </HBox>
                                 <HBox prefHeight="21.0" prefWidth="755.0">
                                     <children>
-                                        <Label prefHeight="20.0" prefWidth="137.0" text="Distance completed:">
+                                        <Label prefHeight="20.0" prefWidth="134.0" text="Distance completed:">
                                             <font>
                                                 <Font size="14.0" />
                                             </font>
@@ -83,6 +83,8 @@
                 </VBox>
             </content>
         </ScrollPane>
+      <ChoiceBox fx:id="periodPicker" layoutX="14.0" layoutY="46.0" prefWidth="150.0" />
+      <ComboBox fx:id="yearPicker" layoutX="173.0" layoutY="46.0" prefWidth="150.0" />
 
     </children>
 </AnchorPane>

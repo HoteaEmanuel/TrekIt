@@ -4,6 +4,7 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
+<?import org.kordamp.ikonli.javafx.*?>
 
 <BorderPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="401.0" prefWidth="602.0" stylesheets="@../Css/Login.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.SignUpController">
     <left>
@@ -37,7 +38,7 @@
     </left>
     <center>
         <HBox fx:id="mainContent" prefHeight="470.0" prefWidth="448.0" styleClass="authentication-container" BorderPane.alignment="CENTER">
-            <VBox fx:id="verticalAuthContainer" alignment="TOP_LEFT" prefHeight="200.0" prefWidth="100.0" styleClass="authentication-vertical-box" BorderPane.alignment="CENTER">
+            <VBox fx:id="verticalAuthContainer" alignment="TOP_LEFT" prefHeight="200.0" prefWidth="240.0" styleClass="authentication-vertical-box" BorderPane.alignment="CENTER">
                 <children>
                <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                   <children>
@@ -71,11 +72,17 @@
                             <Font name="Times New Roman" size="18.0" />
                         </font>
                     </Label>
-                    <VBox spacing="10" styleClass="input-wrapper">
-                        <children>
-                     <PasswordField fx:id="passwordInput" styleClass="input-field" />
-                        </children>
-                    </VBox>
+               <AnchorPane prefHeight="200.0" prefWidth="600.0">
+                  <children>
+                      <PasswordField fx:id="passwordInput" styleClass="input-field" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0" />
+
+                      <TextField fx:id="passwordVisible" styleClass="input-field" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0" />
+
+                      <FontIcon fx:id="eyeIcon" iconLiteral="far-eye" iconSize="15" layoutX="303.0" layoutY="31.0" AnchorPane.leftAnchor="370" AnchorPane.rightAnchor="0" />
+
+                  </children>
+               </AnchorPane>
+                    <VBox spacing="10" styleClass="input-wrapper" />
                     <Button fx:id="signUpBtn" mnemonicParsing="false" onAction="#handleSignUp" styleClass="login-button" text="Sign Up" textAlignment="CENTER">
                         <font>
                             <Font name="Times New Roman" size="20.0" />

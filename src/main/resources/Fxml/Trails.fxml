@@ -12,9 +12,11 @@
             <Font name="Times New Roman Italic" size="30.0" />
          </font>
       </Label>
-      <ListView fx:id="trailsList" layoutX="2.0" layoutY="60.0" prefHeight="620" prefWidth="800.0" />
-       <TextField fx:id="searchTerm" layoutX="450.0" layoutY="21.0" onAction="#searchTrail" prefHeight="26.0" prefWidth="300.0" />
-       <FontIcon iconLiteral="fas-search" iconSize="10" layoutX="456.0" layoutY="38.0" text="" wrappingWidth="14.0" />
+      <ListView fx:id="trailsList" layoutX="2.0" layoutY="86.0" prefHeight="594.0" prefWidth="800.0" />
+       <TextField fx:id="searchTerm" layoutX="472.0" layoutY="20.0" onAction="#searchTrail" prefHeight="26.0" prefWidth="300.0" />
+       <FontIcon iconLiteral="fas-search" iconSize="10" layoutX="479.0" layoutY="35.0" text="" wrappingWidth="14.0" />
       <Label fx:id="noResults" layoutX="39.0" layoutY="60.0" prefHeight="18.0" prefWidth="711.0" style="-fx-alignment: center;" text="No results found" />
+      <ComboBox fx:id="areaFilter" layoutX="550.0" layoutY="56.0" prefHeight="26.0" prefWidth="113.0"  style="-fx-font-size: 10"/>
+      <ComboBox fx:id="distanceFilter" layoutX="669.0" layoutY="56.0" prefHeight="26.0" prefWidth="103.0"  style="-fx-font-size: 10"/>
    </children>
 </AnchorPane>

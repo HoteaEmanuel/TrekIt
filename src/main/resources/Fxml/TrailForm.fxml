@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<HBox fx:id="trailFormContainer" maxHeight="600" maxWidth="Infinity" prefHeight="400.0" style="-fx-alignment: center;" stylesheets="@../Css/Forms.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.TrailFormController">
+    <children>
+        <VBox layoutX="25.0" layoutY="14.0" prefHeight="598.0" prefWidth="547.0" styleClass="add-hike-form">
+            <children>
+                <HBox alignment="CENTER" prefHeight="100.0" prefWidth="477.0">
+                    <children>
+                        <Label fx:id="headingText" alignment="CENTER" prefHeight="30.0" prefWidth="529.0" text="Add a new trail" textAlignment="CENTER">
+                            <font>
+                                <Font name="Times New Roman" size="25.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </HBox>
+                <Label prefHeight="27.0" prefWidth="511.0" style="-fx-alignment: left;" styleClass="label-text" text="Title" />
+                <Label fx:id="titleError" prefHeight="18.0" prefWidth="499.0" styleClass="error" text="" />
+                <HBox prefHeight="45.0" prefWidth="547.0" styleClass="input-container">
+                    <children>
+                        <TextField fx:id="titleInput" prefHeight="26.0" prefWidth="531.0">
+                            <font>
+                                <Font size="15.0" />
+                            </font></TextField>
+                    </children>
+                </HBox>
+                <Label prefHeight="27.0" prefWidth="508.0" styleClass="label-text" text="Location" />
+            <ComboBox fx:id="locationChooser" />
+                <Label fx:id="locationError" prefHeight="18.0" prefWidth="500.0" styleClass="error" text="" />
+                <HBox layoutX="10.0" layoutY="110.0" prefHeight="45.0" prefWidth="547.0" styleClass="input-container">
+                    <children>
+                        <TextField fx:id="locationInput" prefHeight="26.0" prefWidth="513.0">
+                            <font>
+                                <Font size="15.0" />
+                            </font></TextField>
+                    </children>
+                </HBox>
+                <Label fx:id="trailDistance" prefHeight="22.0" prefWidth="505.0" text="Trail distance">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                </Label>
+                <Label fx:id="distanceError" prefHeight="18.0" prefWidth="503.0" styleClass="error" text="" />
+                <TextField fx:id="distanceInput" maxWidth="500" prefHeight="26.0" prefWidth="400.0" />
+                <Label prefHeight="22.0" prefWidth="505.0" styleClass="label-text" text="Trail Duration ( Days, Hours, Minutes)" />
+                <Label fx:id="durationError" layoutX="31.0" layoutY="399.0" prefHeight="16.0" prefWidth="506.0" styleClass="error" text="" />
+                <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-spacing: 20;" styleClass="input-container">
+                    <children>
+                        <Spinner fx:id="days" prefHeight="26.0" prefWidth="75.0" />
+                        <Spinner fx:id="hours" layoutX="10.0" layoutY="10.0" prefHeight="26.0" prefWidth="77.0" />
+                        <Spinner fx:id="minutes" layoutX="160.0" layoutY="10.0" prefHeight="26.0" prefWidth="79.0" />
+                    </children>
+                </HBox>
+                <Label prefHeight="18.0" prefWidth="501.0" text="Difficulty">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                </Label>
+<!--                <Label fx:id="difficultyError" layoutX="32.0" layoutY="456.0" prefHeight="13.0" prefWidth="502.0" styleClass="error" />-->
+                <HBox prefHeight="52.0" prefWidth="525.0" style="-fx-padding: 10;">
+                    <children>
+                        <ChoiceBox fx:id="diffChoiceBox" prefHeight="26.0" prefWidth="113.0" />
+                    </children>
+                </HBox>
+                <Label prefHeight="18.0" prefWidth="501.0" styleClass="label-text" text="Images" />
+                <HBox prefHeight="100.0" prefWidth="200.0" />
+                <Label fx:id="imagesError" prefHeight="18.0" prefWidth="504.0" styleClass="error" text="" />
+                <ScrollPane maxWidth="500" minHeight="100" prefHeight="100.0" prefWidth="400.0">
+                    <content>
+                        <FlowPane fx:id="imagesPane" />
+                    </content>
+                </ScrollPane>
+                <HBox layoutX="10.0" layoutY="247.0" maxWidth="400" prefHeight="50.0">
+                    <children>
+                        <StackPane fx:id="imagesInput" maxWidth="400" prefHeight="26.0" prefWidth="398.0">
+                            <children>
+<!--                                <Button mnemonicParsing="false" onAction="#openFileUpload" prefHeight="26.0" prefWidth="127.0" text="Select an image" />-->
+                            </children>
+                        </StackPane>
+                    </children>
+                </HBox>
+            <Button fx:id="btnSelectImage" onAction="#openFileUpload" mnemonicParsing="false" text="Select image" />
+                <StackPane prefHeight="46.0" prefWidth="547.0" style="-fx-padding: 10;">
+               <children>
+                  <Button fx:id="trailAction"  mnemonicParsing="false" onAction="#actionTrail" prefHeight="36.0" prefWidth="119.0" text="Button" />
+               </children>
+                </StackPane>
+            </children>
+        </VBox>
+    </children>
+</HBox>

@@ -5,6 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 <BorderPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1100.0" stylesheets="@../Css/Login.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.LoginController">
     <left>
         <VBox fx:id="sideBar" maxWidth="500" minWidth="200" prefHeight="662.0" prefWidth="805.0" style="-fx-pref-width: 200;" styleClass="side-container" BorderPane.alignment="CENTER">
@@ -62,13 +63,16 @@
 
                     </Label>
 
-                    <VBox spacing="10" styleClass="input-wrapper">
+                    <AnchorPane styleClass="input-wrapper" prefWidth="450">
                         <children>
-                            <PasswordField fx:id="passwordInput" styleClass="input-field" />
+                            <PasswordField fx:id="passwordInput" styleClass="input-field" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0" />
 
+                            <TextField fx:id="passwordVisible" styleClass="input-field" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0" />
+
+                            <FontIcon fx:id="eyeIcon" iconLiteral="far-eye" iconSize="15" layoutX="303.0" layoutY="31.0" AnchorPane.leftAnchor="370" AnchorPane.rightAnchor="0" />
 
                         </children>
-                    </VBox>
+                    </AnchorPane>
                     <Button fx:id="logInBtn" mnemonicParsing="false" onAction="#handleLogin" styleClass="login-button" text="Log in" textAlignment="CENTER">
                         <font>
                             <Font name="Times New Roman" size="20.0" />
