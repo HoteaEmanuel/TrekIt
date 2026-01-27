@@ -13,6 +13,7 @@ module org.hotea.proiectjava.trekit {
     requires jdk.jconsole;
     requires javafx.base;
     requires jdk.jfr;
+    requires java.compiler;
 
 
     opens org.hotea.proiectjava.trekit to javafx.fxml;

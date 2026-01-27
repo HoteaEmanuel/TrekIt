@@ -6,7 +6,7 @@
 
 <BorderPane fx:id="mainContainer" prefHeight="600.0" prefWidth="1000.0" style="-fx-padding: 20;" stylesheets="@../Css/Dashboard.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.hotea.proiectjava.trekit.Controllers.HomeController">
    <center>
-    <VBox fx:id="content" minHeight="300" minWidth="820" prefHeight="605.0" prefWidth="960.0" style="-fx-padding: 15; -fx-spacing: ;" BorderPane.alignment="CENTER">
+    <VBox fx:id="content" minHeight="300" minWidth="820" prefHeight="605.0" prefWidth="900.0" style="-fx-padding: 10; -fx-spacing: 0;" BorderPane.alignment="CENTER">
         <children>
             <HBox alignment="CENTER_LEFT" fillHeight="true" prefHeight="54.0" prefWidth="936.0" style="-fx-padding: 10;">
                 <children>
@@ -22,16 +22,16 @@
                     </Label>
                 </children>
             </HBox>
-            <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-padding: 10;">
+            <HBox prefHeight="52.0" prefWidth="920.0" style="-fx-padding: 10;">
                <children>
-                  <Label prefHeight="41.0" prefWidth="269.0" style="-fx-padding: 10;" text="Your recent hikes">
+                  <Label prefHeight="25.0" prefWidth="270.0" style="-fx-padding: 10;" text="Your recent hikes">
                       <font>
                           <Font name="Times New Roman" size="18.0" />
                       </font>
                   </Label>
                </children>
             </HBox>
-            <ListView fx:id="recentHikes" prefHeight="492.0" prefWidth="939.0" />
+            <ListView fx:id="recentHikes" maxWidth="800" prefHeight="510.0" prefWidth="700.0" />
         </children>
     </VBox>
    </center>

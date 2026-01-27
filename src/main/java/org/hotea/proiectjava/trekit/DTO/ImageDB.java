@@ -1,4 +1,4 @@
-package org.hotea.proiectjava.trekit.Models;
+package org.hotea.proiectjava.trekit.DTO;
 
 /**
  * Entitate

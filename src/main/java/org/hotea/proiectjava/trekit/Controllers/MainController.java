@@ -13,17 +13,9 @@ public class MainController {
     private BorderPane root;
     @FXML
     private Button logOut;
-
-//    @FXML
-//    private Label welcomeLabel;
     @FXML
     private Label userNameLabel;
     public void initialize(){
-//        sideBar.prefWidthProperty().bind(root.widthProperty().multiply(0.20));
-//        content.prefWidthProperty().bind(root.widthProperty().multiply(0.80));
-//        User currentUser=Session.getInstance().getCurrentUser();
-//        System.out.println(currentUser.getEmail()+currentUser.getPassword());
-//        userNameLabel.setText(currentUser.getFirstName());
     }
 
 }

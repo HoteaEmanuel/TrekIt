@@ -1,23 +1,16 @@
 package org.hotea.proiectjava.trekit.Repository;
 
-import javafx.scene.image.Image;
-import org.hotea.proiectjava.trekit.DTO.Trail_ImageDTO;
+import org.hotea.proiectjava.trekit.App;
+import org.hotea.proiectjava.trekit.DTO.ImageDB;
 import org.hotea.proiectjava.trekit.Database.Database;
-import org.hotea.proiectjava.trekit.Models.Difficulty;
-import org.hotea.proiectjava.trekit.Models.ImageDB;
-import org.hotea.proiectjava.trekit.Models.Region;
-import org.hotea.proiectjava.trekit.Models.Trail;
+import org.hotea.proiectjava.trekit.Models.*;
 
-import javax.xml.transform.Result;
-import java.io.File;
-import java.io.InputStream;
-import java.lang.annotation.Target;
-import java.nio.file.Files;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -26,6 +19,7 @@ import java.util.List;
 public class TrailRepository {
     /**
      * Returneaza lista cu toate traseele disponibile
+     *
      * @return
      */
     public List<Trail> getAllTrails() {
@@ -44,6 +38,7 @@ public class TrailRepository {
 
     /**
      * Returneaza un traseu dupa id
+     *
      * @param id
      * @return
      */
@@ -72,6 +67,7 @@ public class TrailRepository {
 
     /**
      * Inserarea unui trail in baza de date
+     *
      * @param trail
      */
     public int insertTrail(Trail trail) {
@@ -84,10 +80,10 @@ public class TrailRepository {
             preparedStatement.setInt(3, trail.getRegion().getRegionId());
             preparedStatement.setInt(4, trail.getDiffculty().getId());
             preparedStatement.setInt(5, trail.getDuration());
-            ResultSet rs=preparedStatement.executeQuery();
-            int generatedId=0;
-            if(rs.next()){
-                generatedId=rs.getInt("trail_id");
+            ResultSet rs = preparedStatement.executeQuery();
+            int generatedId = 0;
+            if (rs.next()) {
+                generatedId = rs.getInt("trail_id");
             }
             rs.close();
             preparedStatement.close();
@@ -101,15 +97,13 @@ public class TrailRepository {
 
     /**
      * Salveaza un traseu deja existent cu datele actualizate
+     *
      * @param trail
      */
     public void editTrail(Trail trail) {
         Connection connection = Database.connectToDatabase();
         try {
-            System.out.println("UPDATE TRAIL :" + trail);
             String sql = "UPDATE trails SET name = ?,length = ?,region_id = ?,difficulty_id = ?,average_duration = ? WHERE trail_id = ?";
-            System.out.println("DIFICULKTATE: " + trail.getDiffculty().getId());
-            System.out.println("REGION: " + trail.getRegion().getRegionId());
 
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setString(1, trail.getName());
@@ -128,6 +122,7 @@ public class TrailRepository {
 
     /**
      * Stergerea unui trail din baza de date
+     *
      * @param trailId
      */
     public void deleteTrail(int trailId) {
@@ -146,6 +141,7 @@ public class TrailRepository {
 
     /**
      * Metoda pentru creearea unui trail din resultSet
+     *
      * @param resultSet
      * @return trail
      */
@@ -160,8 +156,6 @@ public class TrailRepository {
             int difficultyId = resultSet.getInt(7);
             String difficulty = resultSet.getString(8);
             Trail trail = new Trail(id, name, length, duration, new Region(regionId, regionName), new Difficulty(difficultyId, difficulty));
-            System.out.println("TRAIL DIN NOUA METODA: ");
-            System.out.println(trail);
             return trail;
         } catch (SQLException sqlException) {
             sqlException.printStackTrace();
@@ -170,7 +164,73 @@ public class TrailRepository {
     }
 
     /**
+     * Returneaza un map cu numele traseului si cate hike uri ii apartin
+     *
+     * @return
+     */
+    public HashMap<String, Integer> getHikesPerTrail() {
+        Connection connection = Database.connectToDatabase();
+        try {
+            String sql = "SELECT t.name, COUNT(DISTINCT h.hike_id) AS hike_count " +
+                    "FROM trails t " +
+                    "LEFT JOIN hikes h ON t.trail_id = h.trail_id " +
+                    "GROUP BY t.trail_id, t.name " +
+                    "ORDER BY hike_count DESC";
+
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            ResultSet resultSet = preparedStatement.executeQuery();
+
+            HashMap<String, Integer> hikesPerTrail = new HashMap<>();
+            while (resultSet.next()) {
+                String trailName = resultSet.getString("name"); // Mai clar cu nume
+                int hikeCount = resultSet.getInt("hike_count");
+                hikesPerTrail.put(trailName, hikeCount);
+            }
+
+            resultSet.close();
+            preparedStatement.close();
+            connection.close();
+
+            return hikesPerTrail;
+        } catch (SQLException sqlException) {
+            sqlException.printStackTrace();
+        }
+        return null;
+    }
+
+    /**
+     * Verifica daca un trail are drumetii pentru userul curent logat
+     * @param trailID id ul trailului
+     * @return
+     */
+    public boolean checkUserExploredTrail(int trailID) {
+        Connection connection = Database.connectToDatabase();
+        try {
+            String sql = "SELECT hike_id from hikes WHERE trail_id = ? AND user_id = ?";
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setInt(1, trailID);
+            preparedStatement.setInt(2, App.getContext().getCurrentUser().getId());
+
+            ResultSet resultSet = preparedStatement.executeQuery();
+            boolean exploredTrail = false;
+            if (resultSet.next()) {
+                if (resultSet.getInt(1) != 0)
+                    exploredTrail = true;
+            }
+            resultSet.close();
+            preparedStatement.close();
+            connection.close();
+
+            return exploredTrail;
+        } catch (SQLException sqlException) {
+            sqlException.printStackTrace();
+        }
+        return false;
+    }
+
+    /**
      * Returneaza lista cailor tuturor imaginilor aferente traseelor
+     *
      * @return
      */
     public List<ImageDB> getAllTrailImages() {
@@ -186,7 +246,7 @@ public class TrailRepository {
                 String path = rs.getString("path");
                 int id = rs.getInt("trail_id");
 
-                imageDBS.add(new ImageDB(path,id));
+                imageDBS.add(new ImageDB(path, id));
             }
             preparedStatement.close();
             connection.close();
@@ -200,15 +260,16 @@ public class TrailRepository {
 
     /**
      * Returneaza lista de cai ale imaginilor aferente unui traseu
+     *
      * @param trailId - id ul traseului
      * @return
      */
-    public List<ImageDB> getTrailImages(int trailId){
+    public List<ImageDB> getTrailImages(int trailId) {
         Connection connection = Database.connectToDatabase();
         try {
             String sql = "SELECT * FROM trail_images WHERE trail_id=?";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
-            preparedStatement.setInt(1,trailId);
+            preparedStatement.setInt(1, trailId);
             ResultSet rs = preparedStatement.executeQuery();
 
             List<ImageDB> imageDBS = new ArrayList<>();
@@ -217,7 +278,7 @@ public class TrailRepository {
                 String path = rs.getString("path");
                 int id = rs.getInt("trail_id");
 
-                imageDBS.add(new ImageDB(path,id));
+                imageDBS.add(new ImageDB(path, id));
             }
             preparedStatement.close();
             connection.close();
@@ -231,6 +292,7 @@ public class TrailRepository {
 
     /**
      * Returneaza toate regiunile, doar numele locatiei
+     *
      * @return
      */
     public List<String> getTrailsLocation() {
@@ -247,7 +309,6 @@ public class TrailRepository {
             }
             preparedStatement.close();
             connection.close();
-//            System.out.println("TRAIL IMAGES: " + imagePaths);
             return trailRegions;
 
         } catch (SQLException sqlException) {
@@ -258,6 +319,7 @@ public class TrailRepository {
 
     /**
      * Returneaza o lista de regiuni aferente traseelor
+     *
      * @return
      */
     public List<Region> getTrailRegions() {
@@ -280,6 +342,7 @@ public class TrailRepository {
 
     /**
      * Returneaza traseele aferente unei regiuni
+     *
      * @param location - locatia traseului
      * @return
      */
@@ -300,6 +363,7 @@ public class TrailRepository {
 
     /**
      * Returneaza traseele care au lungimea intre 2 parametrii
+     *
      * @param distance1 - primul parametru
      * @param distance2 - al doilea parametru
      * @return
@@ -312,7 +376,6 @@ public class TrailRepository {
             preparedStatement.setInt(1, distance1);
             preparedStatement.setInt(2, distance2);
             ResultSet resultSet = preparedStatement.executeQuery();
-            System.out.println("TRAILS WITHIN DISTANCE: " + distance1 + " " + distance2);
             return getTrails(connection, preparedStatement, resultSet);
 
         } catch (SQLException sqlException) {
@@ -323,6 +386,7 @@ public class TrailRepository {
 
     /**
      * Metoda helper pentru returnarea listei de trasee
+     *
      * @param connection
      * @param preparedStatement
      * @param resultSet
@@ -339,27 +403,25 @@ public class TrailRepository {
         resultSet.close();
         preparedStatement.close();
         connection.close();
-        System.out.println("ALL TRAILS FOUND : " + allTrails.size());
         return allTrails;
     }
 
     /**
      * Creaza o regiune noua
+     *
      * @param region
      * @return
      */
     public int createRegion(String region) {
         Connection connection = Database.connectToDatabase();
         try {
-            System.out.println("REGIUNE _ " + region);
             String sql = "INSERT INTO regions (name) VALUES (?) RETURNING region_id";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setString(1, region);
-            ResultSet rs=preparedStatement.executeQuery();
-            int generatedRegionId=0;
-            if(rs.next())
-            {
-                generatedRegionId=rs.getInt("region_id");
+            ResultSet rs = preparedStatement.executeQuery();
+            int generatedRegionId = 0;
+            if (rs.next()) {
+                generatedRegionId = rs.getInt("region_id");
             }
             rs.close();
             preparedStatement.close();

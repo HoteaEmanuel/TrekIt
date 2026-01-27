@@ -35,6 +35,7 @@ public class HikeNotesController {
 
     /**
      * Initializeaza lista de notite
+     * Daca nu exista notite afiseaza mesaj corespunzator
      */
     public void initialize() {
         this.noteService = App.getContext().getNoteService();
@@ -50,7 +51,7 @@ public class HikeNotesController {
         }
         else   {
             noNotesMessage.setText("No notes for now!");
-            noNotesMessage1.setText("Express your thoughts :)");
+            noNotesMessage1.setText("Create one");
             notesList.setVisible(false);
         }
 

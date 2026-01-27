@@ -39,15 +39,4 @@ public class NoteListCell extends ListCell<Note> {
         }
 
     }
-    public void toNoteDetails()
-    {
-        try{
-            ContentAreaController.getInstance().changeContent("/Fxml/NoteDetails.fxml");
-            System.out.println("LOCATION CHAGNED");
-        }
-        catch (IOException fileNotFoundException)
-        {
-
-        }
-    }
 }

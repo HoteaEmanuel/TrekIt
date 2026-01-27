@@ -6,7 +6,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import org.hotea.proiectjava.trekit.App;
 import org.hotea.proiectjava.trekit.Models.Hike;
-import org.hotea.proiectjava.trekit.Models.ImageDB;
+import org.hotea.proiectjava.trekit.DTO.ImageDB;
 import org.hotea.proiectjava.trekit.Models.Trail;
 import org.hotea.proiectjava.trekit.Services.HikeService;
 import org.hotea.proiectjava.trekit.Utils.TimeFormat;
@@ -21,6 +21,8 @@ import java.util.Optional;
 public class HikeItemController {
     @FXML
     private Label hikeTitle;
+    @FXML
+    private Label hasTrail;
     @FXML
     private Label hikeLocation;
     @FXML
@@ -39,11 +41,6 @@ public class HikeItemController {
 
     @FXML
     private Button btnDeleteHike;
-
-    @FXML
-    private Label completedLevel;
-    @FXML
-    private ProgressBar trailProgress;
     @FXML
     private Button editHike;
 
@@ -68,12 +65,10 @@ public class HikeItemController {
         System.out.println("CONTROLLLLLLLLER");
         hikeTitle.setText(title);
         hikeLocation.setText(location);
+        hasTrail.setManaged(false);
+        hasTrail.setVisible(false);
         hikeDate.setText(startDate + " - " + endDate);
         difficultyLevel.setText(difficulty);
-        completedLevel.setManaged(false);
-        completedLevel.setVisible(false);
-        trailProgress.setManaged(false);
-        trailProgress.setVisible(false);
     }
 
     /**
@@ -87,7 +82,7 @@ public class HikeItemController {
         if (result.isPresent() && result.get() == ButtonType.OK) {
             hikeService.deleteHike(hike.getHikeId());
             App.getContext().refreshHikes();
-            App.getContext().refreshHikes();
+            App.getContext().refreshRecentHikes();
             App.getContext().userHikesController().refreshHikes();
             System.out.println("HIKE DELETED");
         }
@@ -99,21 +94,20 @@ public class HikeItemController {
      * @param hike
      */
     public void setHikeInfo(Hike hike) {
-        completedLevel.setVisible(false);
-        trailProgress.setManaged(false);
-        trailProgress.setVisible(false);
         System.out.println("HIKEE : " + hike);
         System.out.println("HIKE DIFF: " + hike.getDifficulty());
         hikeTitle.setText(hike.getTitle());
         hikeLocation.setText(hike.getLocation());
         hikeDate.setText(hike.getStartDate() + " - " + hike.getEndDate());
         hikeDistance.setText("Distance: " + hike.getDistance() + " Km");
-        System.out.println("HIKE IN LINE 86: " + hike.getMainImagePath());
-        if (hike.getMainImagePath() != "")
+        System.out.println("HIKE IN LINE 86: " + hike.getMainImagePath() + ' '  + hike.getHikeId() + hike.getTitle());
+        if (hike.getMainImagePath()!=null && !hike.getMainImagePath().isEmpty())
             hikeImage.setImage(new Image(hike.getMainImagePath()));
+        else hikeImage.setImage(null);
         difficultyLevel.setText(hike.getDifficulty());
         String difficulty = difficultyLevel.getText();
-
+        hasTrail.setManaged(false);
+        hasTrail.setVisible(false);
         hikeDuration.setText("Duration: " + TimeFormat.fromSecondsToDuration(hike.getDuration()));
         if (difficulty.equals("Easy")) difficultyLevel.setStyle("-fx-text-fill: green");
         else if (difficulty.equals("Medium")) difficultyLevel.setStyle("-fx-text-fill: #c6c600");
@@ -121,15 +115,11 @@ public class HikeItemController {
         else if (difficulty.equals("Hard")) difficultyLevel.setStyle("-fx-text-fill: red");
         this.hike = hike;
         if (hike.getTrailId() != 0) {
-            completedLevel.setVisible(true);
             Trail trail = App.getContext().getTrailService().getTrailById(hike.getTrailId());
-            System.out.println("TRAIL GASIT :  " + trail + hike.getTrailId());
             if (trail != null) {
-                System.out.println("TRAIL VALID : " + trail);
-                trailProgress.setManaged(true);
-                trailProgress.setVisible(true);
-                trailProgress.setProgress((double) hike.getDistance() / trail.getLength());
-                System.out.println("TRAIL PROGRESS: " + trailProgress.getProgress());
+                hasTrail.setManaged(true);
+                hasTrail.setVisible(true);
+                hasTrail.setText("Trail: " + trail.getName());
             }
         }
 

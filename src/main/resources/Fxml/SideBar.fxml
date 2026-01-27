@@ -14,7 +14,7 @@
                         <Image url="@../Images/Project_resources/TrekIt-better.png" />
                     </image>
                 </ImageView>
-                <Button  fx:id="home" mnemonicParsing="false" onAction="#toHome" prefHeight="39.0" prefWidth="118.0" text="Home     ">
+                <Button fx:id="home" mnemonicParsing="false" onAction="#toHome" prefHeight="39.0" prefWidth="118.0" text="Home     ">
                     <graphic>
                         <FontIcon fx:id="homeIcon" caretBias="false" iconLiteral="fas-home" iconSize="10" wrappingWidth="19.0">
                             <font>
@@ -24,6 +24,14 @@
                     </graphic>
 
                 </Button>
+         <Button fx:id="btnDashboard" onAction="#toDashBoard" mnemonicParsing="false" prefHeight="42.0" prefWidth="116.0" text="Dashboard">
+            <graphic>
+               <ImageView fitHeight="16.0" fitWidth="13.0" pickOnBounds="true" preserveRatio="true" >
+                   <image>
+                       <Image url="@../Images/Project_resources/dashboard.png"/>
+                   </image>
+               </ImageView>
+            </graphic></Button>
          <Button fx:id="trails" mnemonicParsing="false" onAction="#toTrailsPage" prefHeight="41.0" prefWidth="118.0" text=" Trails       ">
             <graphic>
                <ImageView fitHeight="17.0" fitWidth="31.0" pickOnBounds="true" preserveRatio="true">

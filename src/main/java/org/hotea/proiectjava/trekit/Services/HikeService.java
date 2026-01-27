@@ -1,19 +1,20 @@
 package org.hotea.proiectjava.trekit.Services;
 
-import javafx.scene.image.Image;
 import org.hotea.proiectjava.trekit.App;
 import org.hotea.proiectjava.trekit.Controllers.UserHikesController;
 import org.hotea.proiectjava.trekit.Models.Difficulty;
 import org.hotea.proiectjava.trekit.Models.Hike;
-import org.hotea.proiectjava.trekit.Models.ImageDB;
+import org.hotea.proiectjava.trekit.DTO.ImageDB;
 import org.hotea.proiectjava.trekit.Repository.DifficultyRepository;
 import org.hotea.proiectjava.trekit.Repository.HikeRepository;
 import org.hotea.proiectjava.trekit.Repository.ImageRepository;
 
+import java.util.HashMap;
 import java.util.List;
 
 /**
  * Service pentru hike
+ * Se ocupa cu logica de business a operatiilor cu drumetii
  */
 public class HikeService {
     private final HikeRepository hikeRepository;
@@ -81,6 +82,8 @@ public class HikeService {
      * @param hike
      */
     public void editHike(Hike hike) {
+        int diffId = DifficultyRepository.getDifficultyByName(hike.getDifficulty());
+        hike.setDifficulty(new Difficulty(diffId, hike.getDifficulty()));
         hikeRepository.editHike(hike);
         App.getContext().refreshHikes();
         App.getContext().refreshHikes();
@@ -131,7 +134,9 @@ public class HikeService {
     public List<Hike> getHikesByYear(int year){
         return hikeRepository.getHikesByYear(year);
     }
-
+    public HashMap<Integer,Integer> getTotalHikesByYears(){
+        return hikeRepository.getTotalHikesByYears();
+    }
     /**
      * Returneaza lista cu caile imaginilor aferente unei drumetii
      * @param hikeId - id ul drumetiei
@@ -147,6 +152,14 @@ public class HikeService {
      */
     public void deleteImages(List<ImageDB> images) {
         imageRepository.deleteHikeImages(images);
+    }
+
+    /**
+     * Returneaza cel mai vechi an, al primei drumetii inregistrate in baza de date
+     * @return
+     */
+    public int getOldestHikeYear(){
+        return hikeRepository.getOldestHikeYear();
     }
 
 }

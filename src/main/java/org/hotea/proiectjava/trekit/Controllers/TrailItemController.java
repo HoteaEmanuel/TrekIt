@@ -7,9 +7,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Paint;
 import org.hotea.proiectjava.trekit.App;
-import org.hotea.proiectjava.trekit.DTO.Trail_ImageDTO;
-import org.hotea.proiectjava.trekit.Models.Hike;
-import org.hotea.proiectjava.trekit.Models.ImageDB;
+import org.hotea.proiectjava.trekit.DTO.ImageDB;
 import org.hotea.proiectjava.trekit.Models.Trail;
 import org.hotea.proiectjava.trekit.Services.TrailService;
 import org.hotea.proiectjava.trekit.Utils.TimeFormat;
@@ -43,18 +41,25 @@ public class TrailItemController {
     private Button deleteTrailBtn;
     @FXML
     private Button btnEditTrail;
+    @FXML
+    private Button btnCreateHike;
 
     private static TrailService trailService;
-    List<ImageDB> trailImages;
+    private List<ImageDB> trailImages;
     private Trail trail;
 
+    /**
+     * Initilizarea UI, afisarea butoanele specifice tipului de utilizator
+     */
     public void initialize() {
         this.trailService = App.getContext().getTrailService();
         trailImages = trailService.getAllTrailImages();
-//        trailService.getTrailImages(trail.getId());
         if (App.getContext().getCurrentUser().isAdmin() == false) {
             deleteTrailBtn.setManaged(false);
             btnEditTrail.setManaged(false);
+        } else {
+            btnCreateHike.setManaged(false);
+            btnCreateHike.setVisible(false);
         }
         checked.setVisible(false);
     }
@@ -72,7 +77,6 @@ public class TrailItemController {
      */
     public void toEditTrail() {
         try {
-            System.out.println("TRAIL HERE: " + trail);
             TrailFormController.setTrail(trail);
             TrailFormController.setTrailImages(trailService.getTrailImages(trail.getId()));
             ContentAreaController.getInstance().changeContent("/Fxml/TrailForm.fxml");
@@ -89,8 +93,6 @@ public class TrailItemController {
         try {
             HikeFormController.setTrail(trail);
             ContentAreaController.getInstance().changeContent("/Fxml/HikeForm.fxml");
-            System.out.println("SENDING THE TRAIL : " + trail);
-
         } catch (IOException ioException) {
             ioException.printStackTrace();
         }
@@ -98,12 +100,14 @@ public class TrailItemController {
 
     /**
      * Seteaza informatiile in UI ale unui traseu
+     *
      * @param trail
      */
     public void setTrailInfo(Trail trail) {
         this.trail = trail;
-        System.out.println("TRAIL DIN TRAIL INFO : " + trail);
         trailTitle.setText(trail.getName());
+        hasHike.setManaged(false);
+        checked.setManaged(false);
         trailRegion.setText("Location: " + trail.getRegion().getRegion());
         String difficulty = trail.getDifficulty();
         if (difficulty.equals("Easy")) difficultyLevel.setStyle("-fx-text-fill: green");
@@ -113,22 +117,25 @@ public class TrailItemController {
         difficultyLevel.setText(difficulty);
         duration.setText("Duration: " + TimeFormat.fromSecondsToDuration(trail.getDuration()));
         trailLength.setText("Length: " + Double.toString(trail.getLength()) + " Km");
-        for (Hike hike : App.getContext().getAllHikes()) {
-            if (hike.getTrailId() == trail.getId()) {
-                checked.setVisible(true);
-                checked.setIconColor(Paint.valueOf("Green"));
-                hasHike.setVisible(true);
-                hasHike.setText("Explored");
-                hasHike.setStyle("-fx-text-fill: green");
-            }
+
+        // Verificare daca userul are hike uri cu id ul corespondent acestui trail
+
+        if (App.getContext().getTrailService().checkUserExploredTrail(trail.getId())) {
+            checked.setManaged(true);
+            checked.setVisible(true);
+            checked.setIconColor(Paint.valueOf("Green"));
+            hasHike.setVisible(true);
+            hasHike.setManaged(true);
+            hasHike.setText("Explored");
+            hasHike.setStyle("-fx-text-fill: green");
+        } else {
+            checked.setManaged(false);
+            checked.setVisible(false);
+            hasHike.setManaged(false);
+            hasHike.setVisible(false);
         }
 
         trailImage1.setImage(null);
-//        Map<Long, List<Trail_ImageDTO>> imagesByTrail =
-//                trailImages.stream().collect(Collectors.groupingBy(Trail_ImageDTO::getTrailId));
-        System.out.println("TRAIL IMAGE: " + trailImages.size());
-//        System.out.println("ALL TRAILS: " + trail);
-        System.out.println("TRAIL IMAGES: " + trailImages);
         for (ImageDB dto : trailImages) {
             if (dto.getEntityId() == trail.getId() || dto.getPath().contains(trail.getName())) {
 
@@ -141,8 +148,6 @@ public class TrailItemController {
                 } else {
                     System.out.println("Imaginea nu există: " + dto.getPath());
                 }
-
-
             }
         }
 

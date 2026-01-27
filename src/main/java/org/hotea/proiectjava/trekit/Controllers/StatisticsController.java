@@ -18,6 +18,7 @@ import java.util.List;
 
 /**
  * Controller pentru pagina de statistici
+ * Afiseaza charts cu statistici despre drumetii
  */
 public class StatisticsController {
     @FXML
@@ -45,6 +46,9 @@ public class StatisticsController {
     private HikeService hikeService;
     private List<Hike> hikesList;
 
+    /**
+     * Initilizarea UI cu date
+     */
     public void initialize() {
         this.hikeService = App.getContext().getHikeService();
         int currentYear=Year.now().getValue();
@@ -74,12 +78,18 @@ public class StatisticsController {
             totalDistance += hike.getDistance();
         }
         hikesCount.setText(Integer.toString(hikesList.size()));
+
+        // Alegerea anului
+
         yearPicker.setOnAction(e->{
             hikesList=hikeService.getHikesByYear((Integer) yearPicker.getValue());
             hikesLabel.setText("Hikes in " + yearPicker.getValue() + ": ");
             hikesCount.setText(Integer.toString(hikesList.size()));
             recalc(seriesDistance,seriesDifficulty);
         });
+
+        // Alegerea unei perioade
+
         periodPicker.setOnAction(e -> {
             int years = 0;
             Object picked=periodPicker.getValue();
@@ -114,10 +124,6 @@ public class StatisticsController {
 
             System.out.println("HIKES BASED ON PERIOD: " + years + "YEARS : " + "HIKES COUNT:  " + hikesList.size() + hikesList);
         });
-
-//        hikesList.setText(Integer.toString(hikesList.size()));
-
-
         distanceCompleted.setText(Double.toString(totalDistance) + " Km");
         for (Hike hike : hikesList) {
             seriesDistance.getData().add(new XYChart.Data<>(hike.getTitle(), hike.getDistance()));
@@ -141,6 +147,7 @@ public class StatisticsController {
 
     /**
      * Reface chart urile cu datele filtrare
+     * Actualizare date din charts
      * @param seriesDistance
      * @param seriesDifficulty
      */

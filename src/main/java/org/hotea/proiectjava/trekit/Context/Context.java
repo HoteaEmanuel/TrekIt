@@ -21,6 +21,7 @@ public class Context {
     private final TrailService trailService;
     private final HikeService hikeService;
     private final NoteService noteService;
+    private final DashboardService dashboardService;
     private User currentUser;
     private List<Hike> allHikes;
     private List<Trail> trails;
@@ -35,6 +36,7 @@ public class Context {
     private final AuthRepository authRepository;
     private final DifficultyRepository difficultyRepository;
     private final ImageRepository imageRepository;
+    private final DashboardRepository dashboardRepository;
 
     /**
      * Creează contextul aplicației cu datele necesare
@@ -46,13 +48,14 @@ public class Context {
         noteRepository = new NoteRepository();
         authRepository = new AuthRepository();
         difficultyRepository = new DifficultyRepository();
-        imageRepository=new ImageRepository();
+        imageRepository = new ImageRepository();
+        dashboardRepository = new DashboardRepository();
 
-
-        trailService = new TrailService(trailRepository,imageRepository);
-        hikeService = new HikeService(hikeRepository,imageRepository);
-        noteService = new NoteService(noteRepository);
         authService = new AuthService(authRepository);
+        trailService = new TrailService(trailRepository, imageRepository);
+        hikeService = new HikeService(hikeRepository, imageRepository);
+        noteService = new NoteService(noteRepository);
+        dashboardService = new DashboardService(dashboardRepository);
         if (currentUser != null)
             allHikes = hikeService.getUserHikes();
 
@@ -62,9 +65,11 @@ public class Context {
 
 
     }
-    public ImageRepository getImageRepository(){
+
+    public ImageRepository getImageRepository() {
         return imageRepository;
     }
+
     public DifficultyRepository getDifficultyRepository() {
         return difficultyRepository;
     }
@@ -89,6 +94,9 @@ public class Context {
         return authService;
     }
 
+    public DashboardService getDashboardService() {
+        return dashboardService;
+    }
 
     public void setCurrentUser(User user) {
         this.currentUser = user;

@@ -1,12 +1,9 @@
 package org.hotea.proiectjava.trekit.Models;
 
-import javafx.scene.image.Image;
-import org.postgresql.util.PGInterval;
+import org.hotea.proiectjava.trekit.DTO.ImageDB;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Date;
 

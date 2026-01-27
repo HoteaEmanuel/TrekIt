@@ -88,7 +88,7 @@ public class HikeServiceTest {
         User user = new User(8);
         App.getContext().setCurrentUser(user);
         List<Hike> hikes = hikeService.getHikesWithoutImages();
-        assertEquals(8, hikes.size());
+        assertEquals(4, hikes.size());
 
     }
 

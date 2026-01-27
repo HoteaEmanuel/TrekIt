@@ -20,8 +20,6 @@ public class AddNoteFormController {
     @FXML
     private Button btnBack;
     @FXML
-    private Button btnCreateNote;
-    @FXML
     private TextField titleField;
     @FXML
     private TextArea descriptionArea;

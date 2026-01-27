@@ -22,23 +22,55 @@
                                 </Label>
                             </children>
                         </HBox>
-                        <Label fx:id="trailRegion" prefHeight="18.0" prefWidth="242.0" text="Region">
-                            <font>
-                                <Font name="Times New Roman" size="16.0" />
-                            </font>
-                        </Label>
-                        <Label fx:id="trailLength" layoutX="10.0" layoutY="95.0" prefHeight="18.0" prefWidth="242.0" text="Distance">
-                            <font>
-                                <Font name="Times New Roman" size="15.0" />
-                            </font>
-                        </Label>
-                        <Label fx:id="duration" prefHeight="18.0" prefWidth="196.0" text="Duration">
-                            <font>
-                                <Font name="Times New Roman" size="15.0" />
-                            </font>
-                        </Label>
-                        <HBox alignment="CENTER_LEFT" prefHeight="19.0" prefWidth="446.0">
+                        <HBox prefHeight="23.0" prefWidth="387.0" spacing="10">
                             <children>
+                                <ImageView fitHeight="15.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../Images/Project_resources/location.png" />
+                                    </image>
+                                </ImageView>
+                                <Label fx:id="trailRegion" prefHeight="18.0" prefWidth="242.0" text="Region">
+                                    <font>
+                                        <Font name="Times New Roman" size="16.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                        <HBox prefHeight="25.0" prefWidth="387.0" spacing="10">
+                            <children>
+                                <ImageView fitHeight="15.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../Images/Project_resources/distance.png" />
+                                    </image>
+                                </ImageView>
+                                <Label fx:id="trailLength" prefHeight="18.0" prefWidth="242.0" text="Distance">
+                                    <font>
+                                        <Font name="Times New Roman" size="15.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                        <HBox prefHeight="14.0" prefWidth="385.0" spacing="10">
+                            <children>
+                                <ImageView fitHeight="15.0" fitWidth="13.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../Images/Project_resources/clock.png" />
+                                    </image>
+                                </ImageView>
+                                <Label fx:id="duration" prefHeight="38.0" prefWidth="196.0" text="Duration">
+                                    <font>
+                                        <Font name="Times New Roman" size="15.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" prefHeight="19.0" prefWidth="446.0" spacing="10">
+                            <children>
+                                <ImageView fitHeight="15.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../Images/Project_resources/difficulty.png" />
+                                    </image>
+                                </ImageView>
                                 <Label text="Difficulty: ">
                                     <font>
                                         <Font name="Times New Roman" size="15.0" />
@@ -51,12 +83,13 @@
                                 </Label>
                             </children>
                         </HBox>
-                  <AnchorPane prefHeight="78.0" prefWidth="459.0">
-                     <children>
-                        <Button fx:id="deleteTrailBtn" mnemonicParsing="false" onAction="#deleteTrail" prefHeight="40.0" prefWidth="100.0" text="Delete" />
-                        <Button fx:id="btnEditTrail" layoutX="127.0" mnemonicParsing="false" onAction="#toEditTrail" prefHeight="40.0" prefWidth="84.0" text="Edit" />
-                     </children>
-                  </AnchorPane>
+                        <AnchorPane prefHeight="78.0" prefWidth="459.0">
+                            <children>
+                                <Button fx:id="deleteTrailBtn" mnemonicParsing="false" onAction="#deleteTrail" prefHeight="40.0" prefWidth="100.0" text="Delete" />
+                                <Button fx:id="btnEditTrail" layoutX="127.0" mnemonicParsing="false" onAction="#toEditTrail" prefHeight="40.0" prefWidth="84.0" text="Edit" />
+                        <Button fx:id="btnCreateHike" mnemonicParsing="false" onAction="#toCreateHike" prefHeight="40.0" prefWidth="100.0" text="Create hike" />
+                            </children>
+                        </AnchorPane>
                     </children>
                 </VBox>
             </children>
@@ -64,7 +97,7 @@
         <!--        <Button layoutX="639.0" layoutY="222.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="83.0" text="Edit" />-->
         <VBox alignment="TOP_RIGHT" layoutX="635.0" layoutY="13.0" prefHeight="23.0" prefWidth="84.0" style="-fx-alignment: RIGHT;">
             <children>
-                            <FontIcon fx:id="checked" iconLiteral="fas-check" iconSize="10" text="" wrappingWidth="14.0" />
+                <FontIcon fx:id="checked" iconLiteral="fas-check" iconSize="10" wrappingWidth="14.0" />
                 <Label fx:id="hasHike" alignment="BASELINE_RIGHT" prefHeight="26.0" prefWidth="126.0" text="">
                     <font>
                         <Font name="System Bold" size="15.0" />
@@ -77,6 +110,5 @@
                 <Rectangle height="150" width="150" />
             </clip>
         </ImageView>
-
     </children>
 </AnchorPane>

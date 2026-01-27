@@ -11,6 +11,7 @@ import org.mindrot.jbcrypt.BCrypt;
 
 /**
  * Service pentru autentificare
+ * Se ocupa cu logica de business necesara autentificarii
  */
 public class AuthService {
     private final AuthRepository authRepository;

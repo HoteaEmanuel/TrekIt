@@ -33,7 +33,6 @@ public class HikeListCell extends ListCell<Hike> {
      */
     @Override
     protected void updateItem(Hike hike, boolean empty) {
-        System.out.println("UPDATE - " + hike);
         super.updateItem(hike, empty);
         if (empty || hike == null) {
             setText(null);

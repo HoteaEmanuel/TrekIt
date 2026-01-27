@@ -59,8 +59,6 @@ public class UserHikesController {
             if (change) return;
             orderIcon.setVisible(true);
             String valoare = newValue.toString();
-            System.out.println("VALOARE VECHE: " + oldValue.toString());
-            System.out.println("VALOARE NOUA: " + valoare);
             change = true;
             if (searchTerm.getText() != "") {
                 Hikes.clear();
@@ -76,7 +74,6 @@ public class UserHikesController {
             }
 
             if (valoare.equals("Name")) {
-                System.out.println("SORTARE NUME :" + orderText);
                 SortingHikes.sortareNume(Hikes, orderText.equals("Ascending") ? 1 : -1);
             }
 
@@ -89,11 +86,7 @@ public class UserHikesController {
             if (valoare.equals("Difficulty")) {
                 SortingHikes.sortareDificultate(Hikes, orderText.equals("Ascending") ? 1 : -1);
             }
-
-//            System.out.println(Hikes);
             hikes.setAll(Hikes);
-
-
             change = false;
 
         });
@@ -110,6 +103,7 @@ public class UserHikesController {
 
     /**
      * Metoda pentru cautarea drumetiilor
+     * Cauta drumetiile dupa nume
      */
     public void searchHike() {
         noResults.setVisible(false);
@@ -124,7 +118,6 @@ public class UserHikesController {
             }
         }
         if (hikes.size() == 0) noResults.setVisible(true);
-        System.out.println("MATCHING SEARCHED HIKES: " + hikes);
         hikeListView.setItems(hikes);
         hikeListView.setCellFactory(param -> new HikeListCell()
         );
@@ -144,8 +137,6 @@ public class UserHikesController {
         } else order.setText("Ascending");
 
         String criteriu = criteriiSortare.getSelectionModel().selectedItemProperty().getValue().toString();
-        System.out.println("CRITERIU SORTARE:");
-        System.out.println(criteriu + " " + ordineSortate);
         if (criteriu.equals("Name")) SortingHikes.sortareNume(Hikes, ordineSortate);
         else if (criteriu.equals("Distance")) SortingHikes.sortareDistanta(Hikes, ordineSortate);
         else if (criteriu.equals("Date")) SortingHikes.sortareData(Hikes, ordineSortate);
@@ -157,9 +148,11 @@ public class UserHikesController {
         else orderIcon.setIconLiteral("fas-arrow-up");
     }
 
+    /**
+     * Metoda care reactualizeaza lista de drumetii
+     */
     public static  void refreshHikes() {
         Hikes = App.getContext().getAllHikes();
         hikes.setAll(Hikes);
-//        hikeListView.refresh();
     }
 }

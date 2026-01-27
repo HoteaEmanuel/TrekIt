@@ -11,6 +11,9 @@ import org.hotea.proiectjava.trekit.Services.NoteService;
 
 import java.io.IOException;
 
+/**
+ * Controller pentru detaliile unei notite
+ */
 public class NoteDetailsController {
     private NoteService noteService;
     @FXML

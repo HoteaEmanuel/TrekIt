@@ -1,8 +1,7 @@
 package org.hotea.proiectjava.trekit.Repository;
 
-import javafx.scene.image.Image;
 import org.hotea.proiectjava.trekit.Database.Database;
-import org.hotea.proiectjava.trekit.Models.ImageDB;
+import org.hotea.proiectjava.trekit.DTO.ImageDB;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

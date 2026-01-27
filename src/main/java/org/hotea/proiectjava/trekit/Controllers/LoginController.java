@@ -12,7 +12,7 @@ import org.hotea.proiectjava.trekit.Views.ViewFactory;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 /**
- * Controller pentru pagina de login
+ * Controller pentru pagina/scena de login
  */
 public class LoginController {
     @FXML

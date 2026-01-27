@@ -44,6 +44,10 @@ public class SignUpController {
     @FXML
     private FontIcon eyeIcon;
     private AuthService authService;
+
+    /**
+     * Initializare
+     */
     public void initialize() {
         authService= App.getContext().getAuthService();
         sideBar.prefWidthProperty().bind(root.widthProperty().multiply(0.33));

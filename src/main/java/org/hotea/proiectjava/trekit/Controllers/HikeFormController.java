@@ -3,7 +3,6 @@ package org.hotea.proiectjava.trekit.Controllers;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -13,7 +12,7 @@ import javafx.stage.FileChooser;
 import org.hotea.proiectjava.trekit.App;
 import org.hotea.proiectjava.trekit.Exceptii.EmptyFieldException;
 import org.hotea.proiectjava.trekit.Models.Hike;
-import org.hotea.proiectjava.trekit.Models.ImageDB;
+import org.hotea.proiectjava.trekit.DTO.ImageDB;
 import org.hotea.proiectjava.trekit.Models.Trail;
 import org.hotea.proiectjava.trekit.Services.HikeService;
 
@@ -76,12 +75,13 @@ public class HikeFormController {
     private static Hike editHike=null;
     private static List<ImageDB> hikeImages;
     public List<ImageDB> deleteImages;
-
+    private List<Image> toInsertImages;
     /**
      * Inițializează datele din UI, specific fiecărui caz: adăugare de hike, editare, hike din trail
      */
     public void initialize() {
         this.hikeService = App.getContext().getHikeService();
+        toInsertImages=new ArrayList<>();
         deleteImages=new ArrayList<>();
         imagesPane.getChildren().clear();
         days.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 365, 0));
@@ -154,6 +154,7 @@ public class HikeFormController {
      * Acțiunea realizată la submiterea formului
      * Creare sau editare, se comportă dinamic
      * Apeleaza serviciul de creare sau editare a unei drumetii
+     * Valideaza campurile, arunca exceptii
      * @throws EmptyFieldException
      * @throws Exception
      */
@@ -161,7 +162,6 @@ public class HikeFormController {
         try {
             resetErrors();
             if (titleInput.getText().trim().length() == 0) {
-                System.out.println("EROARE TITLU");
                 throw new EmptyFieldException("The title is required");
             }
             if (locationInput.getText().trim().length() == 0) throw new EmptyFieldException("The location is required");
@@ -216,12 +216,8 @@ public class HikeFormController {
                 System.out.println("NEW HIKE ID: " + newHikeId);
                 System.out.println("AICICICICICI?");
                 List<ImageDB> imageDBS = new ArrayList<>();
-                List<Image> uploadingImages = new ArrayList<>();
-                for (Node node : imagesPane.getChildren()) {
-                    ImageView imageView = (ImageView) node;
-                    uploadingImages.add(imageView.getImage());
-                    imageDBS.add(new ImageDB(imageView.getImage().getUrl(), newHikeId));
-                }
+                for(Image image: toInsertImages)
+                    imageDBS.add(new ImageDB(image.getUrl(),newHikeId));
 
                 if (imageDBS.size() != 0)
                     hikeService.insertImages(imageDBS);
@@ -288,6 +284,7 @@ public class HikeFormController {
             ImageView imageView = new ImageView(newImage);
             imageView.setFitHeight(80);
             imageView.setFitWidth(80);
+            toInsertImages.add(newImage);
             imagesPane.getChildren().add(imageView);
         }
 

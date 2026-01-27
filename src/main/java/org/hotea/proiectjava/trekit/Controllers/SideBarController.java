@@ -9,6 +9,7 @@ import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.IOException;
 
+
 /**
  * Controller pentru sideBar, responsabil cu navigarea in aplicatie
  * Sidebar ul se situeaza pe partea stanga si permite navigarea
@@ -39,6 +40,8 @@ public class SideBarController {
     private Button addTrail;
     @FXML
     private FontIcon addTrailIcon;
+    @FXML
+    private Button btnDashboard;
 
     /**
      * Metoda care redirectioneaza la pagina de home
@@ -47,6 +50,15 @@ public class SideBarController {
         try {
             ContentAreaController.getInstance().changeContent("/Fxml/Home.fxml");
         } catch (IOException ioException) {
+            ioException.printStackTrace();
+        }
+    }
+
+    public void toDashBoard(){
+        try{
+            ContentAreaController.getInstance().changeContent("/Fxml/Dashboard.fxml");
+        }catch (IOException ioException)
+        {
             ioException.printStackTrace();
         }
     }
@@ -71,10 +83,6 @@ public class SideBarController {
      */
     public void toAddTrailPage(){
         try {
-            System.out.println("HERE");
-//            HikeFormController.setTrail(null);
-//            HikeFormController.setEditHike(null);
-//            HikeFormController.setHikeImages(null);
             TrailFormController.setTrail(null);
             TrailFormController.setTrailImages(null);
             ContentAreaController.getInstance().changeContent("/Fxml/TrailForm.fxml");
@@ -139,10 +147,14 @@ public class SideBarController {
             addHikeIcon.setVisible(false);
             home.setManaged(false);
             homeIcon.setManaged(false);
+            btnDashboard.setManaged(true);
+            btnDashboard.setVisible(true);
         }
         else {
             addTrail.setManaged(false);
             addTrailIcon.setManaged(false);
+            btnDashboard.setManaged(false);
+            btnDashboard.setVisible(false);
         }
     }
 }

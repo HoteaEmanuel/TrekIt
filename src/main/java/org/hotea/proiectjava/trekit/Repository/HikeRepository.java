@@ -4,22 +4,15 @@ import org.hotea.proiectjava.trekit.App;
 import org.hotea.proiectjava.trekit.Database.Database;
 import org.hotea.proiectjava.trekit.Models.Difficulty;
 import org.hotea.proiectjava.trekit.Models.Hike;
-import org.hotea.proiectjava.trekit.Models.ImageDB;
 import org.hotea.proiectjava.trekit.Models.User;
 
-import javax.xml.transform.Result;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.Year;
-import java.time.ZoneId;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Locale;
-import java.util.spi.LocaleServiceProvider;
+import java.util.*;
 
 /**
  * * Repository pentru operații CRUD asupra entității Hike
@@ -47,14 +40,10 @@ public class HikeRepository {
             preparedStatement.setObject(6, hike.getEndDate());
             preparedStatement.setInt(7, currentUser.getId());
             preparedStatement.setInt(8, hike.getDifficultyEntity().getId());
-            System.out.println("INAINTE DE ");
             if (hike.getTrailId() != 0)
                 preparedStatement.setInt(9, hike.getTrailId());
             else preparedStatement.setNull(9, java.sql.Types.INTEGER);
-//            preparedStatement.setInt(7, Session.getInstance().getCurrentUser().ge);
-            System.out.println("INAINTE DE INSERARE");
             ResultSet resultSet = preparedStatement.executeQuery();
-            System.out.println("AICI");
             int id = 0;
             while (resultSet.next()) {
                 id = resultSet.getInt("hike_id");
@@ -92,7 +81,6 @@ public class HikeRepository {
             preparedStatement.setInt(8, hike.getDifficultyEntity().getId());
             preparedStatement.setInt(9, hike.getHikeId());
             preparedStatement.executeUpdate();
-            System.out.println("UPDATE DONE");
             preparedStatement.close();
             connection.close();
         } catch (SQLException sqlException) {
@@ -114,7 +102,6 @@ public class HikeRepository {
             preparedStatement.executeUpdate();
             preparedStatement.close();
             connection.close();
-            System.out.println("DELETED");
         } catch (SQLException sqlException) {
             sqlException.printStackTrace();
         }
@@ -178,8 +165,6 @@ public class HikeRepository {
             ResultSet resultSet = preparedStatement.executeQuery();
             List<Hike> hikeList = new ArrayList<>();
             while (resultSet.next()) {
-//                int id=resultSet.getInt(1);
-                System.out.println("EXISTA CEVA");
                 hikeList.add(buildHike(resultSet));
 
             }
@@ -210,7 +195,6 @@ public class HikeRepository {
             ResultSet resultSet = preparedStatement.executeQuery();
             List<Hike> hikeList = new ArrayList<>();
             while (resultSet.next()) {
-//                int id=resultSet.getInt(1);
                 System.out.println("EXISTA CEVA");
                 Hike hike=buildHike(resultSet);
                 hike.setMainImagePath("");
@@ -321,6 +305,32 @@ public class HikeRepository {
         return null;
     }
 
+
+    public HashMap<Integer,Integer> getTotalHikesByYears()
+    {
+        try{
+            Connection connection= Database.connectToDatabase();
+            String sql = "SELECT EXTRACT(YEAR FROM end_date),COUNT(DISTINCT h.hike_id) FROM hikes h  GROUP BY EXTRACT(YEAR from end_date)";
+            PreparedStatement preparedStatement= connection.prepareStatement(sql);
+            HashMap<Integer,Integer> hikesByYear=new HashMap<>();
+            ResultSet resultSet=preparedStatement.executeQuery();
+            while(resultSet.next())
+            {
+                hikesByYear.put(resultSet.getInt(1),resultSet.getInt(2));
+            }
+            resultSet.close();
+            preparedStatement.close();
+            connection.close();
+            return hikesByYear;
+//            return helper(connection, preparedStatement);
+
+        }
+        catch (SQLException sqlException){
+            sqlException.printStackTrace();
+        }
+        return null;
+    }
+
     /**
      * Metoda ajutatoare care creeaza o lista de drumetii dintr un resultSet
      * @param connection - conexiunea la baza de date
@@ -367,13 +377,36 @@ public class HikeRepository {
            ResultSet resultSet= preparedStatement.executeQuery();
            Date date=null;
            if(resultSet.next()) {
-               System.out.println("RESULT SET: " + resultSet);
                date = resultSet.getDate(1);
-               System.out.println("DATE : " + date);
            }
            resultSet.close();
            preparedStatement.close();
            connection.close();
+            if(date==null) return Year.now().getValue();
+            LocalDate localDate = LocalDate.parse(date.toString());
+
+
+            return localDate.getYear();
+
+
+        } catch (SQLException sqlException) {
+            sqlException.printStackTrace();
+        }
+        return 0;
+    }
+    public int getOldestHikeYear(){
+        try {
+            Connection connection = Database.connectToDatabase();
+            String sql = "SELECT MIN(start_date) from hikes";
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            ResultSet resultSet= preparedStatement.executeQuery();
+            Date date=null;
+            if(resultSet.next()) {
+                date = resultSet.getDate(1);
+            }
+            resultSet.close();
+            preparedStatement.close();
+            connection.close();
             if(date==null) return Year.now().getValue();
             LocalDate localDate = LocalDate.parse(date.toString());
 

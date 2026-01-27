@@ -26,6 +26,7 @@ public class AuthServiceTest {
 
             authService.signUp("Testing@gmail.com", "Test", "User", "1234");
              user= UserRepository.getUserByEmail("Testing@gmail.com");
+            System.out.println("USER TESTARE: " + user);
             assertEquals(true,user!=null);
         }
         catch (SignUpException signUpException)

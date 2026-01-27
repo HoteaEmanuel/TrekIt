@@ -1,19 +1,19 @@
 package org.hotea.proiectjava.trekit.Services;
 
-import javafx.scene.image.Image;
 import org.hotea.proiectjava.trekit.App;
 import org.hotea.proiectjava.trekit.Controllers.TrailsController;
-import org.hotea.proiectjava.trekit.DTO.Trail_ImageDTO;
-import org.hotea.proiectjava.trekit.Models.ImageDB;
+import org.hotea.proiectjava.trekit.DTO.ImageDB;
 import org.hotea.proiectjava.trekit.Models.Region;
 import org.hotea.proiectjava.trekit.Models.Trail;
 import org.hotea.proiectjava.trekit.Repository.ImageRepository;
 import org.hotea.proiectjava.trekit.Repository.TrailRepository;
 
+import java.util.HashMap;
 import java.util.List;
 
 /**
  * Service pentru trail
+ * Opereaza cu repositoriul aferent pentru logica aferenta lucrului cu trasee
  */
 public class TrailService {
     private final TrailRepository trailRepository;
@@ -80,6 +80,24 @@ public class TrailService {
         trailRepository.editTrail(trail);
         App.getContext().refreshTrails();
         TrailsController.setTrails();
+    }
+
+    /**
+     * Returneaza numarul de drumetii corespondente unui trail
+     * @return
+     */
+    public HashMap<String,Integer> getHikesPerTrail(){
+        return trailRepository.getHikesPerTrail();
+    }
+
+    /**
+     * Returneaza o valoarea booleana corespondenta daca userul a explorat un trail anume
+     * @param trailId id trailului
+     * @return
+     */
+    public boolean checkUserExploredTrail(int trailId)
+    {
+        return trailRepository.checkUserExploredTrail(trailId);
     }
 
     /**

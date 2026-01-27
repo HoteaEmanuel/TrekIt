@@ -3,7 +3,6 @@ package org.hotea.proiectjava.trekit.Controllers;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -11,6 +10,7 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
 import org.hotea.proiectjava.trekit.App;
+import org.hotea.proiectjava.trekit.DTO.ImageDB;
 import org.hotea.proiectjava.trekit.Exceptii.EmptyFieldException;
 import org.hotea.proiectjava.trekit.Models.*;
 import org.hotea.proiectjava.trekit.Services.TrailService;
@@ -72,6 +72,7 @@ public class TrailFormController {
     private static List<ImageDB> trailImages;
     public List<ImageDB> deletedImages;
     private List<Image> addedImages;
+
     /**
      * Inițializează datele din UI, specific fiecărui caz: adăugare de trail, editare
      */
@@ -92,7 +93,6 @@ public class TrailFormController {
         durationError.setManaged(false);
         titleInput.setText("");
         locationInput.setText("");
-        System.out.println("TRAIL REF: " + trailRef);
         locationChooser.setValue("Available Locations");
         locationChooser.getItems().setAll(trailService.getTrailLocations());
         locationChooser.setOnAction(e -> {
@@ -104,14 +104,15 @@ public class TrailFormController {
             headingText.setText("Edit trail");
         } else headingText.setText("Create a new trail");
         imagini = FXCollections.observableArrayList();
+        /**
+         * Daca avem referinta de trail actualizam datele
+         */
         if (trailRef != null) {
             titleInput.setText(trailRef.getName());
             trailDistance.setManaged(true);
-            System.out.println("NOT NULL");
             locationInput.setText(trailRef.getRegionString());
             locationInput.setEditable(false);
             locationChooser.setValue(trailRef.getRegionString());
-//            trailDistance.setText("Total Distance: " + Double.toString(trailRef.getLength()) + " Km");
             distanceInput.setText(Double.toString(trailRef.getLength()));
             locationChooser.setValue(trailRef.getRegionString());
             days.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 365, trailRef.getDuration() / 3600 / 24));
@@ -123,15 +124,12 @@ public class TrailFormController {
 
         if (trailImages != null) {
             imagesPane.getChildren().clear();
-            System.out.println("imagini: " + trailImages.size());
             for (ImageDB image : trailImages) {
-                File imageFile=new File(image.getPath());
+                File imageFile = new File(image.getPath());
                 ImageView imageView;
-
-//                File imageFile = new File(dto.getPath());
                 if (imageFile.exists()) {
                     Image imagee = new Image(imageFile.toURI().toString());
-                    imageView=new ImageView();
+                    imageView = new ImageView();
                     imageView.setImage(imagee);
                 } else {
                     imageView = null;
@@ -213,35 +211,36 @@ public class TrailFormController {
                     System.out.println("REGION : " + trailRegion);
                     trailService.editTrail(trail);
                 }
+                ContentAreaController.getInstance().changeContent("/Fxml/Trails.fxml");
 
                 List<Image> uploadingImages = new ArrayList<>();
-                for (Image image:addedImages) {
+                for (Image image : addedImages) {
                     uploadingImages.add(image);
-//                    if (trailRef != null)
-//                        imageDBS.add(new ImageDB(imageView.getImage().getUrl(), trailRef.getId()));
-//                    else
-//                        imageDBS.add(new ImageDB(imageView.getImage().getUrl(), newTrailId));
                 }
                 List<String> imagePaths = ImageSaver.saveImagesToFolder(uploadingImages, "Trails");
-                List<ImageDB> imageDBS=new ArrayList<>();
+                List<ImageDB> imageDBS = new ArrayList<>();
                 for (String path : imagePaths)
                     if (trailRef != null)
                         imageDBS.add(new ImageDB(path, trailRef.getId()));
                     else imageDBS.add(new ImageDB(path, newTrailId));
 
+
+                // Salvarea imagini in baza de date
+
                 if (imageDBS.size() != 0)
                     trailService.insertImages(imageDBS);
                 if (deletedImages.size() != 0)
                     trailService.deleteImages(deletedImages);
-                System.out.println("INSERT IMAGES");
-                ContentAreaController.getInstance().changeContent("/Fxml/Home.fxml");
-            } catch (IOException ioException) {
 
-//                if (ioException.getMessage()=="The location is required") titleError.setText(ioException.getMessage());
-//                if (ioException.getMessage()=="The title is required") titleError.setText(ioException.getMessage());
+
+
+            } catch (IOException ioException) {
                 ioException.printStackTrace();
             }
         } catch (Exception e) {
+            /**
+             * Prinderea exceptiilor aruncate
+             */
             if (e.getMessage().equals("The title is required")) {
                 titleError.setVisible(true);
                 titleError.setManaged(true);
@@ -301,9 +300,9 @@ public class TrailFormController {
     public static void setTrail(Trail trail) {
         trailRef = trail;
     }
-    public static void setTrailImages(List<ImageDB> images)
-    {
-        trailImages=images;
+
+    public static void setTrailImages(List<ImageDB> images) {
+        trailImages = images;
     }
 
 }
